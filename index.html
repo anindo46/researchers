@@ -62,8 +62,26 @@ dialog::backdrop{background:#06101a99}dialog a{color:var(--acc);overflow-wrap:an
 footer button{min-height:0;border:0;background:none;padding:0 6px;color:var(--acc);font-size:12px}
 @media(max-width:800px){header{flex-wrap:nowrap;overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#waves path{stroke-dashoffset:0}}
+
+body{background:radial-gradient(900px 500px at 85% -10%,#0f7c7226,transparent),radial-gradient(700px 500px at 0 110%,#e9a8251f,transparent),var(--bg)}
+header{background:linear-gradient(110deg,#0b1a2c,#10333f);border:0;color:#e8f1f5}
+header button,header select,header input:not([type=range]){background:#ffffff12;border-color:#ffffff26;color:#fff}header option{color:#000}header .on{border-color:var(--gold);color:#ffd27a}header .main{background:linear-gradient(135deg,#e9a825,#f6c453);color:#0f1f33}
+#left{width:270px;flex:none;overflow:auto;padding:14px 10px;background:linear-gradient(180deg,#0b1a2c,#0f2a36);color:#e8f1f5}
+#left h3{margin:6px 8px 12px}#left button{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;border-color:transparent;color:inherit;overflow-wrap:anywhere}
+#left button:hover,#left button.on{background:#ffffff14;box-shadow:inset 3px 0 var(--gold);transform:translateX(3px)}
+body.noleft #left{display:none}main{position:relative}
+.name{font-weight:800;letter-spacing:.01em;background:linear-gradient(100deg,#0f9d8a 20%,#e9a825 45%,#f6d27a 55%,#0f9d8a 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}h2.name{font-size:28px}footer .name{font-size:14px}footer button.name{background-color:transparent}#home .by{font-size:22px;margin:4px 0}
+.paper{animation:rise .3s ease both}.paper button:first-child{border-radius:14px;border-left:4px solid var(--acc);box-shadow:0 6px 18px #0f1f3314}
+#home .main{padding:12px 22px;border-radius:30px}#ls{width:100%;margin:12px 0}
+#dock{position:fixed;z-index:4;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:center;max-width:96vw;overflow-x:auto;padding:6px;border-radius:30px;background:#0b1a2cf2;color:#fff;box-shadow:0 10px 30px #0006;transition:opacity .25s,transform .25s}
+#dock button{flex:none;background:transparent;border-color:transparent;color:#fff;border-radius:20px}#dock button.on{background:var(--gold);color:#0f1f33}#pn{white-space:nowrap;padding:0 6px}
+#dock.away{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
+body.reading footer,body.reading.notop header{display:none}body.reading #view{padding-bottom:80px}
+#msg:not(:empty){position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;border-radius:30px;background:#0b1a2c;color:#fff;border:1px solid var(--gold);animation:rise .2s}
+@media(max-width:800px){#left{position:absolute;inset:0 auto 0 0;z-index:4;width:82vw;max-width:300px;box-shadow:8px 0 30px #0007}#pop{bottom:84px}}
 </style></head><body>
-<header><img src="logo.svg" width="30" height="30" alt="Margin">
+<header><button onclick="toggleLeft()" aria-label="Side panel">☰</button><img src="logo.svg" width="30" height="30" alt="Margin">
 <button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
 <button id="tHome" onclick="show('home')">Home</button><button id="tRead" onclick="show('read')">Reader</button><button id="tNotes" onclick="show('notes')">Notes</button>
 <select id="lib" aria-label="My papers"></select>
@@ -73,17 +91,18 @@ footer button{min-height:0;border:0;background:none;padding:0 6px;color:var(--ac
 <input id="pg" type="number" min="1" aria-label="Page number"><input id="find" type="search" placeholder="Find ↵"><button onclick="connectPC()" id="pcb">Connect PC folder</button>
 <button onclick="exportPDF()">Export PDF</button><button onclick="theme()" id="th">Theme</button><button onclick="toc()">Contents</button><button onclick="speak()" id="tts">Read aloud</button><button onclick="focusMode()">Focus</button><button onclick="help.showModal()" aria-label="Shortcuts">?</button><button onclick="about.showModal()">About</button><button id="who" title="Change username"></button></header>
 <div id="bar"></div>
-<main>
-<div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><div id="lb"></div></div>
+<main><nav id="left" aria-label="Folders and contents"></nav>
+<div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><p class="by"><span class="name">Anindo Paul Sourav</span></p><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><div id="lb"></div></div>
 <div id="view" hidden></div><aside id="side" hidden></aside>
 <div id="notes" hidden><div>
 <div class="row"><h2 style="margin-right:auto">My notes</h2><button class="main" onclick="report('pdf')">PDF report</button><button class="main" onclick="report('word')">Word report</button><button onclick="excel()">Excel</button></div>
 <div class="row"><select id="scope"><option value="all">All papers</option><option value="cur">Current paper</option></select><select id="cs"><option>APA</option><option>IEEE</option><option>BibTeX</option></select><input id="q" type="search" placeholder="Search notes"></div>
 <div id="list"></div></div></div>
 </main>
-<footer>Developed by <button onclick="about.showModal()">Anindo Paul Sourav</button><span id="msg" role="status"></span></footer>
-<div id="pop" hidden></div><button id="unfocus" onclick="focusMode()">Exit focus</button>
-<dialog id="about"><h2>Anindo Paul Sourav</h2><p>Graduate Research Assistant, Geochemical Research Laboratory, University of Barishal<br>B.Sc. (Honours) in Geology &amp; Mining, 2022–2026</p><p>Research: GIS, remote sensing, coastal and environmental research, shoreline dynamics with machine learning.</p><p>Email: <a href="mailto:anindo.glm@gmail.com">anindo.glm@gmail.com</a></p><h3>Read my research</h3><p>First-author paper in <i>Coastal Engineering</i> on shoreline dynamics of the Bhola island coast (DSAS + machine learning).<br><a href="https://doi.org/10.1016/j.coastaleng.2026.105134" target="_blank" rel="noopener">https://doi.org/10.1016/j.coastaleng.2026.105134</a></p><form method="dialog"><button class="main">Close</button></form></dialog>
+<footer>Developed by <button class="name" onclick="about.showModal()">Anindo Paul Sourav</button></footer><span id="msg" role="status"></span>
+<div id="pop" hidden></div><input type="file" id="folderIn" webkitdirectory multiple hidden>
+<div id="dock" hidden><button onclick="toggleLeft()">☰</button><button onclick="goPage(+$('pg').value-1)" aria-label="Previous page">‹</button><span id="pn"></span><button onclick="goPage(+$('pg').value+1)" aria-label="Next page">›</button><button onclick="zoom(scale/1.2)">−</button><button onclick="zoom(scale*1.2)">+</button><button onclick="theme()">◐</button><button id="topb" onclick="flip('notop')">Hide top</button><button id="autob" onclick="flip('auto')">Auto hide</button></div><button id="unfocus" onclick="focusMode()">Exit focus</button>
+<dialog id="about"><h2 class="name">Anindo Paul Sourav</h2><p>Graduate Research Assistant, Geochemical Research Laboratory, University of Barishal<br>B.Sc. (Honours) in Geology &amp; Mining, 2022–2026</p><p>Research: GIS, remote sensing, coastal and environmental research, shoreline dynamics with machine learning.</p><p>Email: <a href="mailto:anindo.glm@gmail.com">anindo.glm@gmail.com</a></p><h3>Read my research</h3><p>First-author paper in <i>Coastal Engineering</i> on shoreline dynamics of the Bhola island coast (DSAS + machine learning).<br><a href="https://doi.org/10.1016/j.coastaleng.2026.105134" target="_blank" rel="noopener">https://doi.org/10.1016/j.coastaleng.2026.105134</a></p><form method="dialog"><button class="main">Close</button></form></dialog>
 <dialog id="help"><h2>Shortcuts</h2><p>O: open PDF<br>/: find<br>← →: previous or next page<br>+ −: zoom<br>T: theme<br>F: focus mode<br>N: notes<br>Esc: leave focus mode</p><form method="dialog"><button class="main">Close</button></form></dialog>
 <dialog id="tocd"><h2>Contents</h2><div id="toc_"></div><form method="dialog"><button>Close</button></form></dialog><div id="print" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -92,7 +111,7 @@ footer button{min-height:0;border:0;background:none;padding:0 6px;color:var(--ac
 <script>
 const $=i=>document.getElementById(i),ls=localStorage,all=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const say=t=>$('msg').textContent=t?' | '+t:'';
+const say=t=>$('msg').textContent=t||'';clearTimeout(window.mt);if(t)window.mt=setTimeout(()=>$('msg').textContent='',4500);
 const COL=['#f2b705','#ef7d22','#d6455d','#e655a6','#8e5bd1','#3b7ddd','#12a5a5','#2e9e5b','#8a6d4b','#17263a'];
 let user=ls.mname||'';
 user=user||'Reader';
@@ -293,16 +312,18 @@ function pcSave(){if(!dir)return;return queue=queue.then(async()=>{try{await wri
  for(const id of [...dirty]){const p=db.papers[id];let h=await dir.getDirectoryHandle(OUT,{create:true});if(p.folder)h=await h.getDirectoryHandle(safe(p.folder),{create:true});await write(h,safe(p.title)+' '+id.slice(2)+'.pdf',await marked(id));dirty.delete(id)}
  say('Saved to PC')}catch(e){say('Could not save to PC folder')}})}
 async function scan(){const out=[];const walk=async(h,path)=>{for await(const[n,x]of h.entries()){if(x.kind==='directory'){if(n!==OUT)await walk(x,path+n+'/')}else if(/\.pdf$/i.test(n))out.push({name:n,path:path+n,x})}};await walk(dir,'');pcFiles=out.sort((a,b)=>a.path.localeCompare(b.path));lib()}
+let saved,pcName='';
+store('readonly',x=>x.get('dir')).then(async h=>{saved=h;if(h&&await h.queryPermission?.({mode:'readwrite'})==='granted')await attach(h)}).catch(()=>{});
+async function attach(h){dir=h;pcName=h.name||'PC folder';ls.dir=pcName;await scan();
+ try{merge(JSON.parse(await(await(await h.getFileHandle('margin-data.json')).getFile()).text()))}catch(e){}
+ store('readwrite',x=>x.put(h,'dir')).catch(()=>{});$('pcb').textContent='📁 '+pcName;library();render();lib();side();say(pcFiles.length+' PDFs found in '+pcName);
+ for(const n of db.notes)if(await store('readonly',x=>x.count(n.paper)))dirty.add(n.paper);pcSave()}
 async function connectPC(){
- if(!window.showDirectoryPicker)return say('This browser cannot connect folders. Use Chrome or Edge on a PC.');
- try{let h=!dir&&await store('readonly',s=>s.get('dir')).catch(()=>0);
-  if(!h||(await h.requestPermission?.({mode:'readwrite'})??'granted')!=='granted')h=await showDirectoryPicker({mode:'readwrite'});
-  dir=h;await store('readwrite',s=>s.put(h,'dir'));ls.dir=h.name||'PC folder';
-  try{merge(JSON.parse(await(await(await h.getFileHandle('margin-data.json')).getFile()).text()))}catch(e){}
-  db.notes.forEach(n=>dirty.add(n.paper));for(const i of [...dirty])if(!await store('readonly',s=>s.count(i)))dirty.delete(i);
-  $('pcb').textContent='📁 '+h.name;library();render();await scan();await pcSave();
- }catch(e){if(e.name!=='AbortError')say('Could not connect this folder')}
+ if(!window.showDirectoryPicker){say('This browser can only read a folder; highlights cannot be saved into it.');return $('folderIn').click()}
+ try{let h;if(saved&&!dir){const old=saved;saved=null;if(await old.requestPermission({mode:'readwrite'})!=='granted')return say('Permission not given. Tap again to choose a folder.');h=old}else h=await showDirectoryPicker({mode:'readwrite'});await attach(h)}
+ catch(e){if(e.name==='AbortError')return;dir=undefined;saved=null;say(e.name==='SecurityError'?'Open the site directly in a Chrome or Edge tab, then try again.':'Folder error ('+e.name+'). Tap again and choose another folder.')}
 }
+$('folderIn').onchange=e=>{const f=[...e.target.files];if(!f.length)return;pcName=f[0].webkitRelativePath.split('/')[0]||'Folder';pcFiles=f.filter(x=>/\.pdf$/i.test(x.name)).map(x=>({name:x.name,path:x.webkitRelativePath||x.name,x:{getFile:async()=>x}}));lib();side();say(pcFiles.length+' PDFs found')};
 function lib(){const P=Object.entries(db.papers),F=db.folders||[];
  $('lb').innerHTML=(pcFiles.length?`<h3>PDFs in ${esc(dir.name)}</h3>`+pcFiles.map((f,i)=>`<div class="paper"><button data-f="${i}">${esc(f.path)}</button></div>`).join(''):ls.dir&&!dir?`<p><button onclick="connectPC()">Reconnect folder "${esc(ls.dir)}"</button></p>`:'')
  +`<h3>My papers</h3><button onclick="newFolder()">New folder</button>`+[...F,''].map(f=>{const l=P.filter(([,p])=>(p.folder||'')===f);return(f||F.length?`<h3>${esc(f||'Not in a folder')}</h3>`:'')+l.map(([i,p])=>`<div class="paper"><button data-p="${esc(i)}">${esc(p.title)} <small>page ${p.last||1}</small></button><select data-m="${esc(i)}" aria-label="Folder"><option value="">No folder</option>${F.map(n=>`<option${p.folder===n?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`).join('')}).join('')
@@ -339,6 +360,38 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
  if(e.key==='Escape'){if(document.body.classList.contains('focus'))focusMode();return}
  const p=+$('pg').value||1,a={o:()=>$('file').click(),'/':()=>$('find').focus(),ArrowRight:()=>goPage(p+1),ArrowLeft:()=>goPage(p-1),'+':()=>zoom(scale*1.2),'=':()=>zoom(scale*1.2),'-':()=>zoom(scale/1.2),t:theme,f:focusMode,n:()=>show('notes')}[e.key.length>1?e.key:e.key.toLowerCase()];
  if(a){e.preventDefault();a()}});
+/* Left panel, home library, bottom bar */
+let folder='*',query='',idle;
+const reading=()=>!$('view').hidden;
+lib=function(){const P=Object.entries(db.papers),F=db.folders||[],q=query.toLowerCase();
+ const list=P.filter(([,p])=>(folder==='*'||(p.folder||'')===folder)&&p.title.toLowerCase().includes(q));
+ const pc=folder==='*'||folder==='pc'?pcFiles.map((f,i)=>[f,i]).filter(([f])=>f.path.toLowerCase().includes(q)):[];
+ $('lb').innerHTML=(saved&&!dir?`<p><button onclick="connectPC()">Reconnect folder "${esc(ls.dir||saved.name)}"</button></p>`:'')
+ +`<input id="ls" type="search" placeholder="Search papers" value="${esc(query)}">`
+ +list.map(([i,p])=>`<div class="paper"><button data-p="${esc(i)}">${esc(p.title)}<br><small>Continue from page ${p.last||1}</small></button><select data-m="${esc(i)}" aria-label="Folder"><option value="">No folder</option>${F.map(n=>`<option${p.folder===n?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`).join('')
+ +pc.map(([f,i])=>`<div class="paper"><button data-f="${i}">📄 ${esc(f.path)}</button></div>`).join('')
+ +(list.length||pc.length?'':'<p class="mute">No papers here yet. Open a PDF and it will be saved.</p>')
+ +(P.length?'<p><button onclick="clearAll()">Clear all data</button></p>':'');
+ const i=$('ls');i.oninput=()=>{query=i.value;lib();$('ls').focus()}};
+async function side(){const box=$('left');box.innerHTML='';
+ const add=(t,go,on,depth=0)=>{const b=document.createElement('button');b.textContent=t;b.style.paddingLeft=12+depth*14+'px';if(on)b.className='on';b.onclick=()=>{go();if(innerWidth<=800)toggleLeft(true)};box.append(b)};
+ const head=t=>{const h=document.createElement('h3');h.textContent=t;box.append(h)};
+ if(!reading()){head('Library');const pick=k=>()=>{folder=k;show('home')};
+  add('All papers',pick('*'),folder==='*');(db.folders||[]).forEach(f=>add('📁 '+f,pick(f),folder===f));add('Not in a folder',pick(''),folder==='');
+  if(pcFiles.length)add('💻 '+pcName,pick('pc'),folder==='pc');add('＋ New folder',()=>{newFolder();side()});add('Connect PC folder',connectPC);return}
+ head('Contents');const doc=pdf,o=await doc.getOutline().catch(()=>null);if(doc!==pdf||!reading())return;box.innerHTML='';head('Contents');
+ const walk=(l,d)=>l.forEach(i=>{add(i.title,async()=>{try{const t=typeof i.dest==='string'?await doc.getDestination(i.dest):i.dest;goPage(await doc.getPageIndex(t[0])+1)}catch(e){say('This link could not be opened')}},0,d);walk(i.items||[],d+1)});
+ if(o?.length)walk(o,0);else for(let n=1;n<=doc.numPages;n++)add('Page '+n,()=>goPage(n))}
+function toggleLeft(close){const off=document.body.classList.toggle('noleft',close===true?true:undefined);if(innerWidth>800){ls.noleft=off?1:'';if(reading())setTimeout(fit,30)}}
+toc=()=>{if(!reading())return say('Open a PDF first');toggleLeft()};
+function flip(k){ls[k]=ls[k]?'':1;bars();if(k==='notop')setTimeout(fit,30)}
+function bars(){const r=reading(),c=document.body.classList;c.toggle('reading',r);c.toggle('notop',!!ls.notop);$('dock').hidden=!r;
+ $('topb').textContent=ls.notop?'Show top':'Hide top';$('autob').className=ls.auto?'on':'';wake()}
+function wake(){clearTimeout(idle);$('dock').classList.remove('away');if(ls.auto)idle=setTimeout(()=>$('dock').classList.add('away'),2800)}
+['pointerdown','pointermove','keydown'].forEach(n=>addEventListener(n,wake,{passive:true}));$('view').addEventListener('scroll',()=>{wake();$('pn').textContent=$('pg').value+' / '+(pdf?.numPages||'')},{passive:true});
+const show0=show;show=v=>{show0(v);bars();side();if(pdf)$('pn').textContent=$('pg').value+' / '+pdf.numPages};
+document.body.classList.toggle('noleft',innerWidth<=800||!!ls.noleft);
+navigator.storage?.persist?.();
 library();show('home');save();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
