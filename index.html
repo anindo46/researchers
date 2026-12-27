@@ -96,6 +96,7 @@ body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:
 #paper{position:fixed;left:-9999px;top:0}.a4{width:794px;height:1123px;padding:56px;background:#fff;color:#0f1f33;display:flex;flex-direction:column;font:15px/1.6 Literata,Georgia,serif}
 .a4 .body{flex:1;min-height:0;overflow:hidden}.a4 footer{font-size:11px;color:#5a6b7d;text-align:center}.a4 small{color:#5a6b7d}.a4 h2{font-size:19px;line-height:1.35;margin:22px 0 4px;color:#0f7c72}
 .a4 .cover{background:#0f1f33;color:#fff;padding:26px;border-bottom:5px solid #e9a825}.a4 .cover h1{margin:0 0 6px;font-size:28px}.a4 .q{border-left:6px solid;background:#f5f8f8;padding:10px 14px;margin-top:10px;overflow-wrap:anywhere}.a4 .mine{padding:6px 20px;color:#0f5f58;overflow-wrap:anywhere}
+#left .jr{color:#f6c453!important;display:block}.dark .jr{color:#f6c453!important}
 </style></head><body>
 <header><button onclick="toggleLeft()" aria-label="Side panel">☰</button><img src="logo.svg" width="30" height="30" alt="Margin">
 <button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
@@ -292,7 +293,7 @@ function makeReport(type){
 <table width="100%" style="border-collapse:collapse"><tr><td bgcolor="#0f1f33" style="background:#0f1f33;padding:26pt 22pt;border-bottom:5pt solid #e9a825"><div style="font-size:25pt;line-height:1.25;color:#ffffff"><b>${esc(title)}</b></div><div style="color:#bfe6df;margin-top:8pt">${user!=='Reader'?'Prepared by '+esc(user)+', ':''}${date}</div></td></tr></table>
 <table width="100%" style="border-collapse:collapse;margin:14pt 0"><tr>${stat(G.length,'Papers')}${stat(l.length,'Highlights')}${stat(l.filter(n=>n.note).length,'Personal notes')}</tr></table>
 <h2 style="color:#0f7c72">Contents</h2><ol>${G.map(([p,g])=>`<li>${esc(p.title)} (${g.length})</li>`).join('')}</ol>`
- +G.map(([p,g],k)=>`<h2 style="color:#0f1f33;border-bottom:2pt solid #0f7c72;padding-bottom:4pt;margin-top:22pt;break-after:avoid">${k+1}. ${esc(p.title)}</h2><p style="color:#5a6b7d;font-size:10pt">${esc([p.authors,p.journal,p.year].filter(Boolean).join(', '))}${p.doi?`<br><a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>`:''}</p>`
+ +G.map(([p,g],k)=>`<h2 style="color:#0f1f33;border-bottom:2pt solid #0f7c72;padding-bottom:4pt;margin-top:22pt;break-after:avoid">${k+1}. ${esc(p.title)}${tag(p.journal)}</h2><p style="color:#5a6b7d;font-size:10pt">${esc([p.authors,p.journal,p.year].filter(Boolean).join(', '))}${p.doi?`<br><a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>`:''}</p>`
  +g.map((n,i)=>`<table width="100%" style="border-collapse:collapse;margin-bottom:10pt;break-inside:avoid"><tr><td width="6" bgcolor="${esc(n.color||COL[0])}" style="background:${esc(n.color||COL[0])}"></td><td bgcolor="#f5f8f8" style="background:#f5f8f8;padding:9pt 13pt"><div style="font-size:9pt;color:#5a6b7d">${k+1}.${i+1}, page ${esc(n.page)}</div><div>“${esc(n.text)}”</div>${n.note?`<div style="margin-top:6pt;color:#0f5f58"><b>Note:</b> ${esc(n.note)}</div>`:''}${n.tags?`<div style="font-size:9pt;color:#5a6b7d">Tags: ${esc(n.tags)}</div>`:''}</td></tr></table>`).join('')).join('')
  +`<h2 style="color:#0f7c72">References</h2>${G.map(([p])=>`<p style="margin-left:24pt;text-indent:-24pt">${esc(cite(p))}</p>`).join('')}<p style="text-align:center;color:#5a6b7d;font-size:9pt;margin-top:24pt">Developed by Anindo Paul Sourav</p></div>`;
  $('rep').close();
@@ -314,7 +315,7 @@ async function crossref(id){
  const p=db.papers[id];if(!p.doi)return;
  try{const m=(await(await fetch('https://api.crossref.org/works/'+encodeURIComponent(p.doi))).json()).message;
   Object.assign(p,{title:m.title?.[0]||p.title,journal:m['container-title']?.[0]||'',year:m.issued?.['date-parts']?.[0]?.[0]||'',authors:(m.author||[]).map(a=>`${a.family}, ${(a.given||'').split(/[ -]/).map(x=>x?x[0]+'.':'').join(' ')}`).join('; ')});
-  save();library();render();side()}catch(e){}
+  save();library();render();side();if(!$('home').hidden)lib()}catch(e){}
 }
 
 async function marked(id){
@@ -395,24 +396,24 @@ lib=function(){const P=Object.entries(db.papers),F=db.folders||[],q=query.toLowe
  if(folder==='*'&&!q)list=list.slice(0,8);
  $('lb').innerHTML=(saved&&!dir?`<p><button onclick="connectPC()">Reconnect folder "${esc(ls.dir||saved.name)}"</button></p>`:'')
  +`<input id="ls" type="search" placeholder="Search saved papers" value="${esc(query)}"><h3>${esc(folder==='*'?'Recently read':folder||'Not in a folder')}</h3>`
- +list.map(([i,p])=>`<div class="paper"><button data-p="${esc(i)}">${esc(p.title)}<br><small>Continue from page ${p.last||1}</small></button><select data-m="${esc(i)}" aria-label="Folder"><option value="">No folder</option>${F.map(n=>`<option${p.folder===n?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`).join('')
+ +list.map(([i,p])=>`<div class="paper"><button data-p="${esc(i)}">${esc(p.title)}${tag(p.journal)}<br><small>Continue from page ${p.last||1}</small></button><select data-m="${esc(i)}" aria-label="Folder"><option value="">No folder</option>${F.map(n=>`<option${p.folder===n?' selected':''}>${esc(n)}</option>`).join('')}</select><button data-j="${esc(i)}" title="Journal name and impact factor">IF</button></div>`).join('')
  +(list.length?'':'<p class="mute">Nothing here yet. Open a PDF and it will appear.</p>')+(P.length?'<p><button onclick="clearAll()">Clear all data</button></p>':'');
  side();const i=$('ls');i.oninput=()=>{query=i.value;lib();$('ls').focus()}};
 const shut=new Set();let sideNo=0;
 async function side(){const box=$('left'),no=++sideNo,top=box.scrollTop;box.innerHTML='';
- const btn=(to,t,go,on,depth=0)=>{const x=document.createElement('button');x.textContent=t;x.title=t;x.style.paddingLeft=12+depth*14+'px';if(on)x.className='on';x.onclick=()=>{go();if(innerWidth<=800)toggleLeft(true)};to.append(x)};
+ const btn=(to,t,go,on,depth=0,j='')=>{const x=document.createElement('button');x.textContent=t;x.insertAdjacentHTML('beforeend',tag(j));x.title=t;x.style.paddingLeft=12+depth*14+'px';if(on)x.className='on';x.onclick=()=>{go();if(innerWidth<=800)toggleLeft(true)};to.append(x)};
  const group=(to,key,label,cls)=>{const d=document.createElement('details'),m=document.createElement('summary');d.open=!shut.has(key);d.className=cls||'';m.textContent=label;m.onclick=()=>d.open?shut.add(key):shut.delete(key);d.append(m);to.append(d);return d};
  const toc_=document.createElement('div');box.append(toc_);
  btn(box,'🏠 Home (recent)',()=>{folder='*';show('home')},!reading()&&folder==='*');
  const P=Object.entries(db.papers),F=db.folders||[];
  [...F,''].forEach(f=>{const l=P.filter(([,p])=>(F.includes(p.folder)?p.folder:'')===f);if(!f&&!l.length)return;
   const g=group(box,'f:'+f,(f?'📁 '+f:'🗂️ Not in a folder')+' ('+l.length+')');
-  l.forEach(([i,p])=>btn(g,'📄 '+p.title,async()=>{const buf=await store('readonly',x=>x.get(i));if(buf)await open(buf);else say('Open this PDF again from your device')},i===cur&&reading(),1));
+  l.forEach(([i,p])=>btn(g,'📄 '+p.title,async()=>{const buf=await store('readonly',x=>x.get(i));if(buf)await open(buf);else say('Open this PDF again from your device')},i===cur&&reading(),1,p.journal));
   if(f)btn(g,'＋ Add PDFs from PC',()=>{addTo=f;$('addIn').click()},false,1);if(!l.length){const e=document.createElement('small');e.textContent='Empty folder.';g.append(e)}});
  btn(box,'＋ New folder',newFolder);
  if(pcFiles.length||pcName){titlePC();const g=group(box,'pc','💻 PC: '+pcName+' ('+pcFiles.length+')','pc'),subs={'':g};
   pcFiles.forEach(f=>{const parts=f.path.split('/').slice(0,-1);if(!dir)parts.shift();let key='',to=g;for(const n of parts){key+=n+'/';to=subs[key]||=group(to,'pc:'+key,'🗄️ '+n,'sub')}
-   btn(to,'💾 '+(f.title||f.name),async()=>{try{const x=await f.x.getFile();await open(await x.arrayBuffer(),x.name)}catch(e){say('Could not read this file. Reconnect the folder.')}},false,1)})}
+   btn(to,'💾 '+(f.title||f.name),async()=>{try{const x=await f.x.getFile();await open(await x.arrayBuffer(),x.name)}catch(e){say('Could not read this file. Reconnect the folder.')}},false,1,f.j)})}
  btn(box,dir?'🔄 Refresh PC folder':'🔌 Connect PC folder',async()=>{if(dir){await scan();say(pcFiles.length+' PDFs found')}else connectPC()});
  box.scrollTop=top;
  if(!reading())return;const doc=pdf,o=await doc.getOutline().catch(()=>null);if(no!==sideNo)return;
@@ -438,7 +439,9 @@ async function titleOf(doc,name){const fb=(name||'Untitled paper').replace(/\.pd
 const load=buf=>pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;
 let titles=read('margin-titles'),busy=0;const key=f=>f.name+'|'+f.size+'|'+f.lastModified;
 async function titlePC(){if(busy)return;busy=1;let changed=0;
- for(const f of pcFiles){if(f.title)continue;try{const x=await f.x.getFile(),k=key(x);if(!titles[k]&&x.size<8e7){const d=await load(await x.arrayBuffer());titles[k]=await titleOf(d,f.name);d.destroy()}f.title=titles[k]||f.name.replace(/\.pdf$/i,'')}catch(e){f.title=f.name}changed=1}
+ for(const f of pcFiles){if(f.title&&f.j!==undefined)continue;try{const x=await f.x.getFile(),k=key(x);if(!titles[k]&&x.size<8e7){const d=await load(await x.arrayBuffer());titles[k]=await titleOf(d,f.name);d.destroy()}f.title=titles[k]||f.name.replace(/\.pdf$/i,'');
+ if(!(k in journals)&&x.size<8e7){const d=await load(await x.arrayBuffer()),text=(await(await d.getPage(1)).getTextContent()).items.map(i=>i.str).join(' ');d.destroy();const doi=(text.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]+$/,'');
+  if(!doi)journals[k]='';else{const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));if(r.ok)journals[k]=(await r.json()).message['container-title']?.[0]||''}ls['margin-journals']=JSON.stringify(journals)}f.j=journals[k]||''}catch(e){f.title||=f.name;f.j=''}changed=1}
  busy=0;if(changed){try{ls['margin-titles']=JSON.stringify(titles)}catch(e){}side()}}
 async function retitle(){for(const[id,p]of Object.entries(db.papers)){if(p.auto||p.year)continue;p.auto=1;try{const b=await store('readonly',x=>x.get(id));if(b){const d=await load(b);p.title=await titleOf(d,p.title);d.destroy();save();library();lib()}}catch(e){}}}
 /* Add PDFs straight into an app folder */
@@ -489,7 +492,7 @@ const shown=()=>picked().filter(n=>chosen.has(n.id));
 function count(){const c=shown().length;$('dl').textContent=c?`⬇ Download PDF (${c} selected)`:'⬇ Download PDF (all shown)'}
 const render0=render;
 render=()=>{if(view!=='notes')return render0();
- $('list').innerHTML=groups(picked()).map(([p,l])=>`<section class="sheet"><h3>${esc(p.title)}</h3>`+l.map(n=>`<div class="pick"><input type="checkbox" data-sel="${esc(n.id)}" aria-label="Select note" ${chosen.has(n.id)?'checked':''}>${card(n,1)}</div>`).join('')+'</section>').join('')||'<p class="mute">No notes yet. Open a paper, select a line and tap a colour.</p>';count()};
+ $('list').innerHTML=groups(picked()).map(([p,l])=>`<section class="sheet"><h3>${esc(p.title)}${tag(p.journal)}</h3>`+l.map(n=>`<div class="pick"><input type="checkbox" data-sel="${esc(n.id)}" aria-label="Select note" ${chosen.has(n.id)?'checked':''}>${card(n,1)}</div>`).join('')+'</section>').join('')||'<p class="mute">No notes yet. Open a paper, select a line and tap a colour.</p>';count()};
 $('q').oninput=$('scope').onchange=$('cs').onchange=()=>render();
 $('list').addEventListener('change',e=>{const i=e.target.dataset.sel;if(i){e.target.checked?chosen.add(i):chosen.delete(i);count()}});
 $('sa').onclick=()=>{picked().forEach(n=>chosen.add(n.id));render()};
@@ -505,7 +508,7 @@ async function pdfNotes(list,title){
   const put=h=>{const d=document.createElement('div');d.innerHTML=h;body.append(d);if(body.scrollHeight>body.clientHeight&&body.children.length>1){d.remove();page();body.append(d)}};
   const parts=(t,z=700)=>String(t).match(new RegExp('[\\s\\S]{1,'+z+'}(\\s|$)|[\\s\\S]{1,'+z+'}','g'))||[];
   page();put(`<div class="cover"><h1>${esc(title)}</h1>${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, ${list.length} notes</div>`);
-  groups(list).forEach(([p,l],k)=>{put(`<h2>${k+1}. ${esc(p.title)}</h2><small>${esc(cite(p))}</small>`);
+  groups(list).forEach(([p,l],k)=>{put(`<h2>${k+1}. ${esc(p.title)}${tag(p.journal)}</h2><small>${esc(cite(p))}</small>`);
    l.forEach(n=>{const q=parts(n.text);q.forEach((t,i)=>put(`<div class="q" style="border-color:${esc(n.color||COL[0])}">${i?'':`<small>Page ${esc(n.page)}</small><br>`}${esc(t)}</div>`));
     if(n.note)parts('Note: '+n.note).forEach(t=>put(`<div class="mine">${esc(t)}</div>`))})});
   await document.fonts.ready;
@@ -516,6 +519,13 @@ async function pdfNotes(list,title){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'}));a.download=safe(title)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('PDF downloaded')
  }catch(e){say('Could not make the PDF: '+e.message)}
  box.remove();making=0}
-library();show('home');save();retitle();
+/* Journal name and impact factor badge */
+let jif=read('margin-jif'),journals=read('margin-journals');
+function tag(j){if(!j)return'';const v=jif[j.toLowerCase()];return` <span class="jr" style="color:#b7791f;font-size:.72em;font-weight:600;font-style:italic">(${esc(j)}${v?', IF '+esc(v):''})</span>`}
+$('lb').addEventListener('click',e=>{const id=e.target.dataset.j;if(!id)return;const p=db.papers[id];
+ const j=prompt('Journal name:',p.journal||'');if(j===null)return;p.journal=j.trim();
+ if(p.journal){const k=p.journal.toLowerCase(),v=prompt('Impact factor of '+p.journal+' (leave empty if unknown):',jif[k]||'');if(v!==null){jif[k]=v.trim();ls['margin-jif']=JSON.stringify(jif)}}
+ save();lib()});
+library();show('home');save();retitle();Object.entries(db.papers).forEach(([i,p])=>{if(p.doi&&!p.journal)crossref(i)});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
