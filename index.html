@@ -77,7 +77,7 @@ body.noleft #left{display:none}main{position:relative}
 #dock{position:fixed;z-index:4;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:center;max-width:96vw;overflow-x:auto;padding:6px;border-radius:30px;background:#0b1a2cf2;color:#fff;box-shadow:0 10px 30px #0006;transition:opacity .25s,transform .25s}
 #dock button{flex:none;background:transparent;border-color:transparent;color:#fff;border-radius:20px}#dock button.on{background:var(--gold);color:#0f1f33}#pn{white-space:nowrap;padding:0 6px}
 #dock.away{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
-body.reading footer,body.reading.notop header{display:none}body.reading #view{padding-bottom:80px}
+body.reading footer,body.notop header{display:none}body.reading #view{padding-bottom:80px}
 #msg:not(:empty){position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;border-radius:30px;background:#0b1a2c;color:#fff;border:1px solid var(--gold);animation:rise .2s}
 @media(max-width:800px){#left{position:absolute;inset:0 auto 0 0;z-index:4;width:82vw;max-width:300px;box-shadow:8px 0 30px #0007}#pop{bottom:84px}}
 #left summary{cursor:pointer;padding:9px 8px;font-weight:700;overflow-wrap:anywhere}#left small{display:block;padding:0 26px;color:#9fb3c2}#left .sub{margin-left:12px}
@@ -97,6 +97,13 @@ body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:
 .a4 .body{flex:1;min-height:0;overflow:hidden}.a4 footer{font-size:11px;color:#5a6b7d;text-align:center}.a4 small{color:#5a6b7d}.a4 h2{font-size:19px;line-height:1.35;margin:22px 0 4px;color:#0f7c72}
 .a4 .cover{background:#0f1f33;color:#fff;padding:26px;border-bottom:5px solid #e9a825}.a4 .cover h1{margin:0 0 6px;font-size:28px}.a4 .q{border-left:6px solid;background:#f5f8f8;padding:10px 14px;margin-top:10px;overflow-wrap:anywhere}.a4 .mine{padding:6px 20px;color:#0f5f58;overflow-wrap:anywhere}
 #left .jr{color:#f6c453!important;display:block}.dark .jr{color:#f6c453!important}
+#dock{gap:0;padding:6px 8px;border:1px solid #ffffff1f;border-radius:20px}#dock .g{display:flex;align-items:center;gap:3px;padding:0 7px;border-right:1px solid #ffffff24}#dock .g:nth-child(5){border:0}
+#dock button,#dock select,#dock input:not([type=range]){min-height:36px;padding:5px 11px;border-radius:11px}#dock button:hover{background:#ffffff1c}#dock #pg{width:52px;text-align:center}#dock #op{width:64px}#dock #hideb{background:var(--gold);color:#0f1f33;font-weight:700}
+#more{position:absolute;right:0;bottom:calc(100% + 8px);width:240px;max-height:60vh;overflow:auto;padding:8px;border-radius:16px;background:#0b1a2c;box-shadow:0 12px 36px #0008;animation:rise .18s}#dock #more button{display:block;width:100%;text-align:left}
+#showtop{display:none;position:fixed;z-index:6;top:8px;right:14px;border-radius:30px;background:#0b1a2c;color:#fff}body.notop #showtop{display:block}body.focus #showtop{display:none}header #topb{margin-left:auto}
+body.reading #view{padding-bottom:90px}
+@media(max-width:800px){#dock{width:96vw;row-gap:4px}#dock .g{padding:0 3px;border:0}body.reading #view{padding-bottom:150px}header #topb{margin-left:0}}
+header #lib{display:none}
 </style></head><body>
 <header><button onclick="toggleLeft()" aria-label="Side panel">☰</button><img src="logo.svg" width="30" height="30" alt="Margin">
 <button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
@@ -423,10 +430,10 @@ function toggleLeft(close){const off=document.body.classList.toggle('noleft',clo
 toc=()=>{if(!reading())return say('Open a PDF first');toggleLeft()};
 function flip(k){ls[k]=ls[k]?'':1;bars();if(k==='notop')setTimeout(fit,30)}
 function bars(){const r=reading(),c=document.body.classList;c.toggle('reading',r);c.toggle('notop',!!ls.notop);$('dock').hidden=!r;
- $('topb').textContent=ls.notop?'Show top':'Hide top';$('autob').className=ls.auto?'on':'';wake()}
-function wake(){clearTimeout(idle);$('dock').classList.remove('away');if(ls.auto)idle=setTimeout(()=>$('dock').classList.add('away'),2800)}
-['pointerdown','pointermove','keydown'].forEach(n=>addEventListener(n,wake,{passive:true}));$('view').addEventListener('scroll',()=>{wake();$('pn').textContent=$('pg').value+' / '+(pdf?.numPages||'')},{passive:true});
-const show0=show;show=v=>{show0(v);bars();side();if(pdf)$('pn').textContent=$('pg').value+' / '+pdf.numPages};
+ $('topb').textContent='▲ Hide panel';$('autob').className=ls.auto?'on':'';wake()}
+function wake(){clearTimeout(idle);$('dock').classList.remove('away');if(ls.auto&&!document.querySelector('#more:not([hidden])'))idle=setTimeout(()=>$('dock').classList.add('away'),2800)}
+['pointerdown','pointermove','keydown'].forEach(n=>addEventListener(n,wake,{passive:true}));$('view').addEventListener('scroll',()=>{wake();$('pn').textContent='/ '+(pdf?.numPages||'')},{passive:true});
+const show0=show;show=v=>{show0(v);bars();side();if(pdf)$('pn').textContent='/ '+pdf.numPages};
 document.body.classList.toggle('noleft',innerWidth<=800||!!ls.noleft);
 navigator.storage?.persist?.();
 /* Real titles from the paper itself */
@@ -526,6 +533,26 @@ $('lb').addEventListener('click',e=>{const id=e.target.dataset.j;if(!id)return;c
  const j=prompt('Journal name:',p.journal||'');if(j===null)return;p.journal=j.trim();
  if(p.journal){const k=p.journal.toLowerCase(),v=prompt('Impact factor of '+p.journal+' (leave empty if unknown):',jif[k]||'');if(v!==null){jif[k]=v.trim();ls['margin-jif']=JSON.stringify(jif)}}
  save();lib()});
+/* Toolbar: page, zoom, marking, search, More, Hide */
+{const dk=$('dock'),all_=[...dk.children],by=t=>all_.find(b=>b.textContent===t),on=c=>all_.find(b=>b.getAttribute('onclick')===c);
+ const set=(b,label,tip)=>{b.textContent=label;b.title=tip;b.setAttribute('aria-label',tip);return b};
+ const grp=(...n)=>{const g=document.createElement('div');g.className='g';g.append(...n);return g};
+ const prev=set(on("goPage(+$('pg').value-1)"),'‹','Previous page'),next=set(on("goPage(+$('pg').value+1)"),'›','Next page');
+ const hide=set(by('▼ Hide'),'▼ Hide','Hide toolbar (H)');hide.id='hideb';
+ const more=document.createElement('button');set(more,'⋯ More','More tools');
+ const menu=document.createElement('div');menu.id='more';menu.hidden=true;
+ const item=(b,label)=>{set(b,label,label);menu.append(b)};
+ item(by('📑 Contents'),'📑 Contents');item(by('📝 Notes panel'),'📝 Notes panel');item($('tts'),'🔊 Read aloud');item(on('focusMode()'),'⛶ Focus mode');item(by('📄 Report'),'📄 Export report');item(on('exportPDF()'),'⬇ Download marked PDF');item($('autob'),'⏱ Auto hide toolbar');item(by('🧹 Clear'),'🧹 Clear all marks');
+ $('find').placeholder='Search ↵';
+ const top=$('topb');top.title='Hide or show the top panel';document.querySelector('header').append(top);
+ dk.replaceChildren(grp(prev,$('pg'),$('pn'),next),grp(set(on('zoom(scale/1.2)'),'−','Zoom out'),set(by('Fit'),'Fit','Fit width'),set(on('zoom(scale*1.2)'),'+','Zoom in')),grp($('style'),$('op')),grp($('find'),set(by('↶ Undo'),'↶','Undo (Ctrl+Z)')),grp(more,hide),menu);
+ more.onclick=()=>{menu.hidden=!menu.hidden;wake()};
+ menu.addEventListener('click',()=>setTimeout(()=>menu.hidden=true));
+ document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('#more')&&e.target!==more)menu.hidden=true});
+ const st=document.createElement('button');st.id='showtop';set(st,'▼ Top panel','Show the top panel');st.onclick=()=>flip('notop');document.body.append(st);
+ addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('view').hidden&&!e.target.closest('input,textarea,select,dialog'))hideDock()});
+ $('showdock').textContent='▲ Show toolbar'}
+$('who').textContent='👤';$('who').title='Profile: '+user+' (change username)';
 library();show('home');save();retitle();Object.entries(db.papers).forEach(([i,p])=>{if(p.doi&&!p.journal)crossref(i)});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
