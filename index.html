@@ -35,87 +35,64 @@ small,.mute{color:var(--mute)}
 h1,h2,h3{font-family:Literata,serif}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:4px}
 @media(max-width:800px){#side{display:none}#view{padding:6px}#pop{left:50%!important;top:auto!important;bottom:20px;transform:translateX(-50%)}}
-@media print{@page{size:A4;margin:14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{display:block;height:auto;background:#fff;color:#000}body>*:not(#print){display:none!important}#print{display:block!important}}
-header{--card:#ffffff12;--ink:#eef4fa;--line:#ffffff24;color:var(--ink);background:linear-gradient(110deg,#101c2e,#17263a 55%,#123f45);border-bottom:2px solid #f2b705;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 8px 24px #0003;z-index:3;scrollbar-width:none}
-header option{color:#17263a;background:#fff}header .on{color:#f2b705;border-color:#f2b705}header .main{background:#f2b705;border-color:#f2b705;color:#17263a}header select{max-width:170px}
-.brand{font:600 20px Literata,serif;display:flex;gap:8px;align-items:center}.rd{display:flex;gap:6px;align-items:center}
-#pg{width:58px;text-align:center}#find{width:130px}button:focus-visible,input:focus-visible{outline:2px solid #f2b705;outline-offset:2px}
-#view{overscroll-behavior:contain;scroll-padding-top:10px}.page{border-radius:4px;box-shadow:0 8px 28px #0002}
-.textLayer{z-index:2;text-align:initial;forced-color-adjust:none;-webkit-text-size-adjust:none;text-size-adjust:none}
-.textLayer span,.textLayer br{cursor:text;-webkit-user-select:text;user-select:text}
-.textLayer span.markedContent{top:0;height:0}
-.textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:-1;cursor:default;user-select:none;-webkit-user-select:none}
-.textLayer.selecting .endOfContent{top:0}.textLayer ::selection{background:#3b7ddd55;color:transparent}
-.textLayer br::selection{background:transparent}.textLayer span.hit{background:#f2b70566}
-.sepia canvas{filter:sepia(.45) brightness(.97)}.focus header,.focus footer,.focus #side{display:none!important}
-#unfocus{display:none;position:fixed;right:14px;bottom:14px;z-index:6}.focus #unfocus{display:block}
-#pop button{border-radius:20px;padding:2px 12px}
-#recent{display:grid;gap:8px;margin-top:20px;text-align:left}
-dialog{width:min(560px,94vw);max-height:85dvh;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}dialog::backdrop{background:#0b1420aa;backdrop-filter:blur(4px)}
-#dlist button{display:block;width:100%;text-align:left;margin-top:6px}
-@media(max-width:800px){#side.open{display:block!important;position:fixed;inset:auto 0 0;width:auto;height:55dvh;background:var(--bg);z-index:4;box-shadow:0 -8px 30px #0005}.brand span{display:none}}
-#home{width:100%;max-width:680px;max-height:100%;overflow:auto}#recent h3{margin:8px 0 0;font-size:14px}
-.hr{display:flex;gap:6px;margin-top:6px}.hr button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}.hr b{color:var(--acc);margin-right:6px}
-.cont{display:grid;gap:6px;background:var(--card);padding:14px;border-radius:16px;border-top:3px solid #f2b705}progress{width:100%;accent-color:#f2b705}.danger{color:#d6455d}
-:root{--bg:#eef1f6;--line:#dbe2ea}.dark{--bg:#0d1520;--card:#172334}.sepia{--bg:#eee3cd;--card:#fbf5e8;--ink:#3b2f22;--mute:#776753;--line:#ddceb0;--acc:#8a5a16}
-button,input,select{min-height:40px;border-radius:12px}input[type=range]{min-height:0}button:hover{box-shadow:0 3px 12px #0001}
-.rd{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;max-width:calc(100vw - 16px);overflow-x:auto;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 36px #0004;scrollbar-width:none}.rd>*{flex:none}
-#view{padding-bottom:90px}#unfocus{bottom:auto;top:12px}
-#saved{font-size:12px;opacity:0;transition:opacity .3s}#saved.show{opacity:.85}
-footer #msg:not(:empty){position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:9;background:#17263a;color:#fff;border-bottom:2px solid #f2b705;padding:8px 18px;border-radius:30px;font-size:14px;white-space:nowrap}
-.note,#recent .hr button{box-shadow:0 2px 10px #0000000d}
-@media(max-width:800px){#pop{bottom:90px!important;width:max-content;max-width:96vw;overflow-x:auto}#pop>*{flex:none}#side.open{padding-bottom:90px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-header{flex-wrap:wrap;overflow:visible}
-.rd{left:8px;right:8px;margin:auto;transform:none;width:fit-content;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;overflow:visible}
-#view{padding-bottom:calc(var(--bar,70px) + 28px)}#view[hidden]+#side{display:none}
-#pop{flex-wrap:wrap;justify-content:center;max-width:min(440px,calc(100vw - 16px));border-radius:20px}
-@media(max-width:800px){header{flex-wrap:wrap;overflow:visible;justify-content:center;gap:6px;padding-left:8px;padding-right:8px}header button,header select{padding:6px 10px;min-height:36px;font-size:14px}header select{max-width:130px}#who,#saved,footer>:not(#msg){display:none}
-footer{font-size:0;padding:0}footer #msg:not(:empty){top:auto;bottom:calc(var(--bar,70px) + 90px);max-width:92vw;white-space:normal;width:max-content}
-#pop{width:max-content;bottom:calc(var(--bar,70px) + 24px)!important}#side.open{padding-bottom:calc(var(--bar,70px) + 24px)}
-.rd{gap:4px;padding:6px}.rd button{padding:6px 10px}.rd #op{display:none}#find{width:120px}#pg{width:48px}
-input,select,textarea{font-size:16px!important}}
-@media(max-width:800px){.rd{z-index:5}#side.open{inset:auto 0 calc(var(--bar,70px) + 20px)!important;height:45dvh;border-top:2px solid #f2b705}}
-@media(max-width:500px){header{gap:4px;padding:calc(6px + env(safe-area-inset-top)) 4px 6px}header button,header select{padding:4px 8px;min-height:34px;font-size:13px}header select{max-width:100px}.brand{display:none}}
-#side{width:var(--sw,340px);flex:none}#grip{width:10px;flex:none;cursor:col-resize;touch-action:none;background:var(--line);border-radius:6px}#grip:hover{background:#f2b705}
-#view[hidden]+#grip,#view[hidden]~#side,#grip:has(+#side[hidden]){display:none!important}
-#showbar{display:none;position:fixed;right:12px;bottom:12px;z-index:5;box-shadow:0 6px 20px #0004}body.nobar .rd{display:none!important}body.nobar:has(#view:not([hidden])) #showbar{display:block}body.nobar{--bar:40px!important}
-.paper{display:flex;gap:6px;margin-top:6px}.paper>button:first-child{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere}.paper select{max-width:110px}
-@media(max-width:800px){#grip{display:none}#grip:has(+#side.open){display:block;position:fixed;z-index:6;left:35%;width:30%;height:16px;cursor:row-resize;bottom:calc(var(--bar,70px) + 20px + var(--sh,45dvh) - 8px)}#side.open{width:auto;height:var(--sh,45dvh)!important}.rd #pf{max-width:110px}}
+@media print{body{display:block;height:auto;background:#fff;color:#000}body>*:not(#print){display:none!important}#print{display:block!important}}
+header{flex-wrap:wrap;overflow:visible}.textLayer{z-index:2}.textLayer span{cursor:text;user-select:text}.textLayer span.markedContent{top:0;height:0}
+.textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:-1;user-select:none}.textLayer.selecting .endOfContent{top:0}.textLayer br::selection{background:transparent}.textLayer span.hit{background:#f2b70566}
+#pop{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px)}#pg{width:64px}#find{width:130px}#home{width:100%;max-width:720px;overflow:auto;max-height:100%}
+.paper{display:flex;gap:6px;margin-top:6px;text-align:left}.paper button:first-child{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}#home h3{text-align:left;margin:16px 0 4px}
+@media(max-width:800px){header button,header select{padding:6px 9px}header select{max-width:130px}input,select,textarea{font-size:16px}}
+
+:root{--bg:#eef2f1;--card:#fff;--ink:#0f1f33;--mute:#5a6b7d;--line:#d8e1e0;--acc:#0f7c72;--gold:#e9a825}
+.dark{--bg:#0a121c;--card:#121e2e;--ink:#e6eef4;--mute:#93a6b8;--line:#243549;--acc:#52cdbd}
+header{box-shadow:0 4px 18px #0f1f3312;position:relative;z-index:3}
+button,select,input{min-height:38px}button{transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s,box-shadow .16s}
+button:hover{box-shadow:0 4px 12px #0f1f3318;transform:translateY(-1px)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.main{background:linear-gradient(135deg,var(--acc),#155e75);color:#fff}
+#bar{height:3px;background:linear-gradient(90deg,var(--acc),var(--gold));transform-origin:0 0;transform:scaleX(0);transition:transform .15s}
+#home{max-width:820px}#home h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:8px 0}
+#waves{width:100%;height:90px;fill:none;stroke:var(--acc);stroke-width:1.5;opacity:.55}
+#waves path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease forwards}#waves path:nth-child(2){animation-delay:.2s}#waves path:nth-child(3){animation-delay:.4s;stroke:var(--gold)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+#pop:not([hidden]),dialog[open],.note{animation:rise .22s ease}
+.paper button{padding:12px 14px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(480px,92vw);max-height:80vh;padding:22px;box-shadow:0 24px 60px #0006}
+dialog::backdrop{background:#06101a99}dialog a{color:var(--acc);overflow-wrap:anywhere}#toc button{display:block;width:100%;text-align:left;margin:4px 0}
+.sepia #view{background:#e9dfc8}.sepia .page{background:#f6ecd4}.sepia canvas{filter:sepia(.4) brightness(.98)}
+.focus header,.focus footer,.focus #side{display:none}#unfocus{display:none;position:fixed;right:12px;top:12px;z-index:6}.focus #unfocus{display:block}
+footer button{min-height:0;border:0;background:none;padding:0 6px;color:var(--acc);font-size:12px}
+@media(max-width:800px){header{flex-wrap:nowrap;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#waves path{stroke-dashoffset:0}}
 </style></head><body>
-<header><span class="brand"><img src="logo.svg" width="32" height="32" alt=""><span>Margin</span></span><button id="tHome" onclick="show('home')">⌂ Home</button>
-<button class="main" onclick="file.click()">＋ Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
-<button id="tRead" onclick="show('read')">Reader</button><button id="tNotes" onclick="show('notes')">Notes</button>
+<header><img src="logo.svg" width="30" height="30" alt="Margin">
+<button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
+<button id="tHome" onclick="show('home')">Home</button><button id="tRead" onclick="show('read')">Reader</button><button id="tNotes" onclick="show('notes')">Notes</button>
 <select id="lib" aria-label="My papers"></select>
-<span class="rd"><input id="pg" type="number" min="1" aria-label="Page number"><span id="pn"></span><input id="find" type="search" placeholder="Find in PDF ↵"><button onclick="zoom(scale/1.2)" aria-label="Zoom out">−</button><button onclick="fit()">Fit</button><button onclick="zoom(scale*1.2)" aria-label="Zoom in">+</button>
+<button onclick="zoom(scale/1.2)" aria-label="Zoom out">−</button><button onclick="fit()">Fit</button><button onclick="zoom(scale*1.2)" aria-label="Zoom in">+</button>
 <select id="style" aria-label="Pen style"><option>Underline</option><option>Highlight</option><option>Both</option></select>
-<input type="range" id="op" min="10" max="90" value="35" title="Highlight opacity" style="width:80px"><button onclick="panel()">Panel</button><select id="pf" aria-label="Project folder" title="Project folder"></select><button onclick="downloadMarked(cur)">⬇ Save PDF</button><button onclick="toggleBar()">▾ Hide</button><button onclick="bookmark()">★ Bookmark</button><button onclick="focusMode()">Focus</button></span>
-<button onclick="connect()">Connect Drive</button>
-<button id="th" onclick="nextTheme()"></button><button onclick="help.showModal()" aria-label="Help">?</button><span id="saved">✓ Auto-saved</span><button id="who" title="Change username"></button></header>
+<input type="range" id="op" min="10" max="90" value="35" title="Highlight opacity" style="width:80px">
+<input id="pg" type="number" min="1" aria-label="Page number"><input id="find" type="search" placeholder="Find ↵"><button onclick="connectPC()" id="pcb">Connect PC folder</button>
+<button onclick="exportPDF()">Export PDF</button><button onclick="theme()" id="th">Theme</button><button onclick="toc()">Contents</button><button onclick="speak()" id="tts">Read aloud</button><button onclick="focusMode()">Focus</button><button onclick="help.showModal()" aria-label="Shortcuts">?</button><button onclick="about.showModal()">About</button><button id="who" title="Change username"></button></header>
+<div id="bar"></div>
 <main>
-<div id="home"><img src="logo.svg" width="80" alt=""><h1>Read. Underline. Remember.</h1><p class="mute">Open a PDF, drop it here, or read a whole Drive folder.</p><button class="main" onclick="file.click()">＋ Open PDF</button> <button onclick="connect()">Connect Drive</button><div id="recent"><p id="stats" class="mute"></p><div id="cont"></div><div id="lb"></div><div class="row"><h2 style="margin:0 auto 0 0">History</h2><input id="hq" type="search" placeholder="Search history" oninput="recent()"></div><div id="hist"></div>
-<div class="row"><button onclick="backup()">Download backup</button><button onclick="rf.click()">Restore backup</button><input type="file" id="rf" accept=".json" hidden onchange="restore(this)"><button onclick="clearHistory()">Clear history</button><button class="danger" onclick="clearAll()">Clear everything</button></div></div></div>
-<div id="view" hidden></div><div id="grip" title="Drag to resize"></div><aside id="side" hidden></aside>
+<div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><div id="lb"></div></div>
+<div id="view" hidden></div><aside id="side" hidden></aside>
 <div id="notes" hidden><div>
 <div class="row"><h2 style="margin-right:auto">My notes</h2><button class="main" onclick="report('pdf')">PDF report</button><button class="main" onclick="report('word')">Word report</button><button onclick="excel()">Excel</button></div>
 <div class="row"><select id="scope"><option value="all">All papers</option><option value="cur">Current paper</option></select><select id="cs"><option>APA</option><option>IEEE</option><option>BibTeX</option></select><input id="q" type="search" placeholder="Search notes"></div>
 <div id="list"></div></div></div>
 </main>
-<footer>Developed by Anindo<span id="msg" role="status"></span></footer>
-<dialog id="help"><h3>How to use</h3><p><b>Open:</b> press Open PDF, drop a file, or use Connect Drive.</p><p><b>Highlight:</b> select text, then tap a colour.</p><p><b>Return later:</b> your page, zoom, theme and notes are saved on this browser.</p><p><b>Keys:</b> arrows change page, + and − zoom, F is focus mode.</p><button class="main" onclick="help.close()">Got it</button></dialog>
-<div id="pop" hidden></div><button id="showbar" onclick="toggleBar()">☰ Tools</button><button id="unfocus" onclick="focusMode()">Exit focus</button>
-<dialog id="dd"><div class="row"><h3 style="margin:0 auto 0 0">Drive PDFs</h3><button onclick="dd.close()">Close</button></div>
-<div class="row"><input id="link" placeholder="Paste a Drive folder link" style="flex:1"><button class="main" onclick="openLink()">Open folder</button></div>
-<div class="row"><button onclick="browse('root')">My Drive</button><button onclick="browse('')">Shared with me</button><input id="dq" type="search" placeholder="Filter" style="flex:1" oninput="filterDrive()"></div><div id="dlist"></div></dialog><div id="print" hidden></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="config.js"></script>
+<footer>Developed by <button onclick="about.showModal()">Anindo Paul Sourav</button><span id="msg" role="status"></span></footer>
+<div id="pop" hidden></div><button id="unfocus" onclick="focusMode()">Exit focus</button>
+<dialog id="about"><h2>Anindo Paul Sourav</h2><p>Graduate Research Assistant, Geochemical Research Laboratory, University of Barishal<br>B.Sc. (Honours) in Geology &amp; Mining, 2022–2026</p><p>Research: GIS, remote sensing, coastal and environmental research, shoreline dynamics with machine learning.</p><p>Email: <a href="mailto:anindo.glm@gmail.com">anindo.glm@gmail.com</a></p><h3>Read my research</h3><p>First-author paper in <i>Coastal Engineering</i> on shoreline dynamics of the Bhola island coast (DSAS + machine learning).<br><a href="https://doi.org/10.1016/j.coastaleng.2026.105134" target="_blank" rel="noopener">https://doi.org/10.1016/j.coastaleng.2026.105134</a></p><form method="dialog"><button class="main">Close</button></form></dialog>
+<dialog id="help"><h2>Shortcuts</h2><p>O: open PDF<br>/: find<br>← →: previous or next page<br>+ −: zoom<br>T: theme<br>F: focus mode<br>N: notes<br>Esc: leave focus mode</p><form method="dialog"><button class="main">Close</button></form></dialog>
+<dialog id="tocd"><h2>Contents</h2><div id="toc_"></div><form method="dialog"><button>Close</button></form></dialog><div id="print" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),ls=localStorage,all=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let toast;const say=t=>{$('msg').textContent=t||'';clearTimeout(toast);if(t&&!t.endsWith('…'))toast=setTimeout(()=>$('msg').textContent='',3500)};
+const say=t=>$('msg').textContent=t?' | '+t:'';
 const COL=['#f2b705','#ef7d22','#d6455d','#e655a6','#8e5bd1','#3b7ddd','#12a5a5','#2e9e5b','#8a6d4b','#17263a'];
 let user=ls.mname||'';
 user=user||'Reader';
@@ -125,78 +102,29 @@ let db={papers:{},notes:[],gone:[]};
 function merge(d){
  const m=new Map(db.notes.map(n=>[n.id,n])),gone=new Set([...db.gone,...(d.gone||[])]);
  (d.notes||[]).forEach(n=>{const o=m.get(n.id);if(!o||(n.t||0)>(o.t||0))m.set(n.id,n)});
- const wiped=Math.max(db.wiped||0,d.wiped||0);const delF=[...new Set([...(db.delF||[]),...(d.delF||[])])],folders=[...new Set([...(db.folders||[]),...(d.folders||[])])].filter(f=>!delF.includes(f));db={folders,delF,wiped,papers:Object.fromEntries(Object.entries({...d.papers,...db.papers}).filter(([,p])=>!wiped||(p.seen||0)>wiped)),notes:[...m.values()].filter(n=>!gone.has(n.id)).sort((a,b)=>(b.made||0)-(a.made||0)),gone:[...gone]};
+ db={folders:[...new Set([...(db.folders||[]),...(d.folders||[])])],papers:{...d.papers,...db.papers},notes:[...m.values()].filter(n=>!gone.has(n.id)).sort((a,b)=>(b.made||0)-(a.made||0)),gone:[...gone]};
 }
 const read=k=>{try{return JSON.parse(ls[k])||{}}catch(e){return{}}};
 merge(read(KEY));
 /* bring over notes from the earlier version, once */
 if(!ls.moved){Object.keys(ls).filter(k=>k.startsWith('margin-v1')).forEach(k=>merge(read(k)));ls.moved=1}
 let timer;
-let chip;function save(){try{ls[KEY]=JSON.stringify(db);const c=$('saved');c.classList.add('show');clearTimeout(chip);chip=setTimeout(()=>c.classList.remove('show'),1500)}catch(e){say('Storage full')}clearTimeout(timer);timer=setTimeout(sync,3000)}
+function save(){try{ls[KEY]=JSON.stringify(db)}catch(e){say('Storage full')}clearTimeout(timer);timer=setTimeout(pcSave,2000)}
 $('who').onclick=()=>{const n=(prompt('Username:',user)||'').trim();if(n&&n!==user){ls.mname=n;location.reload()}};
-const THEMES=['Light','Dark','Sepia'];
-function setTheme(t){ls.theme=t;document.body.classList.toggle('dark',t==='Dark');document.body.classList.toggle('sepia',t==='Sepia');$('th').textContent='◐ '+t}
-const nextTheme=()=>setTheme(THEMES[(THEMES.indexOf(ls.theme)+1)%3]);
-setTheme(ls.theme||(ls.dark||matchMedia('(prefers-color-scheme: dark)').matches?'Dark':'Light'));
+const dark=()=>ls.dark=document.body.classList.toggle('dark')?1:'';
+if(ls.dark)document.body.classList.add('dark');
 
 /* Reader */
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 let pdf,cur,scale=1.3,obs,seq=0,view='read',pending;
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('margin',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const store=async(m,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('f',m),r=f(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=no})};
-function panel(){const a=$('side');if(innerWidth<=800)a.hidden=!a.classList.toggle('open');else{a.hidden=!a.hidden;setTimeout(fit)}}
 function show(v){
- if(view==='read'&&v!=='read'&&pdf)keep=$('view').scrollTop;
- view=v;$('notes').hidden=v!=='notes';$('view').hidden=v!=='read'||!pdf;$('home').hidden=!(v==='home'||v==='read'&&!pdf);all('.rd').forEach(x=>x.hidden=v!=='read'||!pdf);$('side').classList.remove('open');if(!$('home').hidden)setTimeout(recent);$('side').hidden=v!=='read'||!pdf;
+ if(v==='home'){pdfHome=true;v='read'}else pdfHome=false;
+ view=v;$('notes').hidden=v!=='notes';const rd=v==='read'&&!!pdf&&!pdfHome;$('view').hidden=$('side').hidden=!rd;$('home').hidden=v!=='read'||rd;if(!$('home').hidden)setTimeout(lib);
  if(innerWidth<=800)$('side').hidden=true;
- $('tRead').className=v==='read'?'on':'';$('tNotes').className=v==='notes'?'on':'';$('pop').hidden=true;ls.at=v==='read'&&pdf?cur:'';$('tHome').className=v==='home'?'on':'';render();if(v==='read'&&pdf)$('view').scrollTop=keep;
+ $('tHome').className=pdfHome?'on':'';$('tRead').className=v==='read'&&!pdfHome?'on':'';$('tNotes').className=v==='notes'?'on':'';$('pop').hidden=true;render();
 }
-let keep=0;
-const HK=KEY+'-h';let hist=[];try{hist=JSON.parse(ls[HK])||[]}catch(e){}
-const keepHist=()=>{try{ls[HK]=JSON.stringify(hist)}catch(e){say('Storage full')}};
-function log(type,text,id){hist=hist.filter(h=>!(h.type===type&&h.id===id&&h.text===text&&Date.now()-h.t<18e5));hist.unshift({t:Date.now(),type,text,id});hist.length=Math.min(hist.length,300);keepHist()}
-const mins=s=>s<3600?Math.round(s/60)+' min':(s/3600).toFixed(1)+' h';
-function recent(){
- const P=Object.entries(db.papers),last=P.filter(x=>x[1].seen).sort((a,b)=>b[1].seen-a[1].seen)[0],q=($('hq')?.value||'').toLowerCase();
- let day='';const rows=hist.filter(h=>(h.type+' '+h.text).toLowerCase().includes(q)).map(h=>{const d=new Date(h.t),n=d.toDateString(),head=n!==day?`<h3>${n===new Date().toDateString()?'Today':n}</h3>`:'';day=n;
-  return head+`<div class="hr"><button data-p="${esc(h.id||'')}"><b>${esc(h.type)}</b> ${esc(h.text)} <small>${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></button><button data-x="${h.t}" aria-label="Remove">×</button></div>`}).join('');
- let top='';if(last){const[i,p]=last,pc=p.pages?Math.round((p.last||1)/p.pages*100):0;
-  top=`<div class="cont"><button class="main" data-p="${esc(i)}">Continue: ${esc(p.title)}</button><progress max="100" value="${pc}"></progress><small>Page ${p.last||1} of ${p.pages||'?'} | ${mins(p.secs||0)} read</small><div class="row">${(p.marks||[]).map(n=>`<button data-p="${esc(i)}" data-n="${+n}">★ ${+n}</button>`).join('')}</div></div>`}
- $('stats').textContent=`${P.length} papers | ${db.notes.length} notes | ${mins(P.reduce((t,x)=>t+(x[1].secs||0),0))} reading`;
- $('cont').innerHTML=top;$('hist').innerHTML=rows||'<p class="mute">No history yet. Open a PDF to start.</p>';
-}
-$('recent').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{p,x,n}=b.dataset;
- if(x){hist=hist.filter(h=>h.t!=x);keepHist();return recent()}
- if(!p)return;if(p!==cur)await openSaved(p);else show('read');if(n&&p===cur)setTimeout(()=>goPage(+n),120)};
-function clearHistory(){if(confirm('Clear all history? Notes and papers stay.')){hist=[];keepHist();recent()}}
-async function clearAll(){
- if(!confirm('Delete all history, notes, bookmarks and saved PDFs on this browser? Download a backup first if you may need them.'))return;
- clearTimeout(timer);db={papers:{},notes:[],gone:[...db.gone,...db.notes.map(n=>n.id)],wiped:Date.now()};
- try{await store('readwrite',s=>s.clear())}catch(e){}
- ls[KEY]=JSON.stringify(db);ls.removeItem(HK);ls.at='';location.reload();
-}
-function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({db,hist})],{type:'application/json'}));a.download='margin-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-async function restore(input){
- try{const d=JSON.parse(await input.files[0].text());if(!Array.isArray(d.db?.notes))throw 0;
-  d.db.notes.forEach(n=>{if(db.gone.includes(n.id)){n.id+='r';n.t=Date.now()}});
-  Object.values(d.db.papers).forEach(p=>p.seen=Math.max(p.seen||0,(db.wiped||0)+1));
-  merge({...d.db,gone:[],wiped:0});hist=[...new Map([...(d.hist||[]),...hist].map(h=>[h.t,h])).values()].sort((a,b)=>b.t-a.t).slice(0,300);
-  keepHist();save();library();recent();say('Backup restored')}catch(e){say('That is not a Margin backup file')}input.value='';
-}
-function bookmark(){const p=db.papers[cur],n=+$('pg').value;if(!p||!n)return;const m=new Set(p.marks||[]),had=m.delete(n);if(!had)m.add(n);p.marks=[...m].sort((a,b)=>a-b);save();say((had?'Bookmark removed: page ':'Bookmarked page ')+n)}
-setInterval(()=>{const p=db.papers[cur];if(pdf&&p&&view==='read'&&!document.hidden&&Date.now()-active<12e4){p.secs=(p.secs||0)+15;try{ls[KEY]=JSON.stringify(db)}catch(e){}}},15000);
-let active=Date.now();for(const n of ['pointerdown','keydown','wheel','touchmove'])document.addEventListener(n,()=>active=Date.now(),{passive:true,capture:true});
-async function openSaved(id){const b=await store('readonly',s=>s.get(id)).catch(()=>0);if(b)open(b);else say('Open this PDF again from your device or Drive')}
-const focusMode=()=>{document.body.classList.toggle('focus');setTimeout(fit,50)};
-const goPage=n=>$('view').children[Math.max(0,Math.min(pdf?.numPages-1,n-1))]?.scrollIntoView();
-$('pg').onchange=e=>goPage(+e.target.value);
-let hitPage=0,term='';
-$('find').onkeydown=async e=>{if(e.key!=='Enter'||!pdf)return;const q=e.target.value.trim().toLowerCase();if(q!==term){term=q;hitPage=0}if(!q)return all('.hit').forEach(x=>x.classList.remove('hit'));
- const doc=pdf,N=doc.numPages;for(let i=1;i<=N;i++){const n=(hitPage+i-1)%N+1,t=await(await doc.getPage(n)).getTextContent();if(doc!==pdf||q!==term)return;
-  if(t.items.map(x=>x.str).join('').toLowerCase().includes(q)){hitPage=n;goPage(n);log('Search',q,cur);mark($('view').children[n-1]);return say('Found on page '+n)}}say('Not found')};
-function mark(d){d.querySelectorAll('.textLayer span').forEach(x=>x.classList.toggle('hit',!!term&&x.textContent.toLowerCase().includes(term)))}
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey||!pdf||view!=='read')return;
- if(e.key==='+'||e.key==='=')zoom(scale*1.2);else if(e.key==='-')zoom(scale/1.2);else if(e.key==='f')focusMode();else if(e.key==='ArrowRight')goPage(+$('pg').value+1);else if(e.key==='ArrowLeft')goPage(+$('pg').value-1);else if(e.key==='Escape'&&document.body.classList.contains('focus'))focusMode()});
 async function open(buf,name){
  const my=++seq;say('Opening…');
  try{
@@ -209,17 +137,15 @@ async function open(buf,name){
    db.papers[cur]={title:info.Title||(name||'Untitled paper').replace(/\.pdf$/i,''),authors:info.Author||'',doi:(text.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]+$/,'')};
    crossref(cur);
   }
-  store('readwrite',s=>s.add(buf,cur)).catch(()=>{});keep=0;term='';
+  store('readwrite',s=>s.add(buf,cur)).catch(()=>{});
   save();library();show('read');
   const v=$('view');v.innerHTML='';obs?.disconnect();
   scale=innerWidth<=800?(v.clientWidth-12)/first.width:Math.min(1.5,(v.clientWidth-40)/first.width);
-  scale=+ls['z-'+cur+'-'+innerWidth]||scale;const off=+ls['o-'+cur]||0;
   obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?draw(e.target).catch(()=>e.target.on=0):clear(e.target)),{root:v,rootMargin:'900px'});
   for(let n=1;n<=doc.numPages;n++){const d=document.createElement('div');d.className='page';d.dataset.n=n;d.w=first.width;d.h=first.height;size(d);v.append(d);obs.observe(d)}
   const last=db.papers[cur].last;if(last>1)v.children[last-1]?.scrollIntoView();else v.scrollTop=0;
-  const at=v.children[(last||1)-1];if(at)v.scrollTop+=off*at.offsetHeight;
-  db.papers[cur].seen=Date.now();db.papers[cur].pages=doc.numPages;save();if(!db.papers[cur].folder&&ls.folder)db.papers[cur].folder=ls.folder;folderUI();autoDrive(cur);log('Read',db.papers[cur].title,cur);$('pg').value=last||1;$('pn').textContent='/ '+doc.numPages;say('');
- }catch(e){say(e?.name==='PasswordException'?'This PDF is password protected':'Could not open this PDF')}
+  $('pg').value=db.papers[cur].last||1;say('');
+ }catch(e){say('Could not open this PDF')}
 }
 function size(d){d.style.cssText=`width:${d.w*scale}px;height:${d.h*scale}px;--scale-factor:${scale}`}
 function clear(d){const x=getSelection();if(x&&!x.isCollapsed&&x.containsNode(d,true))return;d.gen=(d.gen||0)+1;d.task?.cancel();d.task=null;d.on=0;d.innerHTML=''}
@@ -246,7 +172,7 @@ function marks(d){
 }
 const redraw=()=>all('.page').forEach(d=>d.on&&marks(d));
 function zoom(s){
- if(!pdf||view!=='read')return;const v=$('view'),at=v.scrollTop/v.scrollHeight;scale=Math.max(.3,Math.min(4,s));ls['z-'+cur+'-'+innerWidth]=scale;
+ if(!pdf||view!=='read')return;const v=$('view'),at=v.scrollTop/v.scrollHeight;scale=Math.max(.3,Math.min(4,s));
  getSelection().removeAllRanges();all('.page').forEach(d=>{obs.unobserve(d);clear(d);size(d)});v.scrollTop=at*v.scrollHeight;all('.page').forEach(d=>obs.observe(d));
 }
 const fit=()=>{const p=$('view').children[0];p&&zoom(($('view').clientWidth-24)/p.w)};
@@ -254,10 +180,9 @@ let pinch=0,ratio=1;const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clien
 $('view').addEventListener('touchstart',e=>{if(e.touches.length==2){pinch=gap(e.touches);ratio=1}},{passive:true});
 $('view').addEventListener('touchmove',e=>{if(pinch&&e.touches.length==2)ratio=gap(e.touches)/pinch},{passive:true});
 $('view').addEventListener('touchend',()=>{if(pinch&&Math.abs(ratio-1)>.08)zoom(scale*ratio);pinch=0});
-function pos(){if(view!=='read'||!pdf||!db.papers[cur])return;const top=$('view').getBoundingClientRect().top,d=[...all('.page')].find(p=>p.getBoundingClientRect().bottom>top+80);if(!d)return;
- const r=d.getBoundingClientRect();db.papers[cur].last=+d.dataset.n;ls['o-'+cur]=Math.max(0,(top-r.top)/r.height);$('pg').value=d.dataset.n;save()}
-let st;$('view').addEventListener('scroll',()=>{$('pop').hidden=true;clearTimeout(st);st=setTimeout(pos,400)},{passive:true});
-addEventListener('pagehide',pos);document.addEventListener('visibilitychange',()=>document.hidden&&pos());
+let st;$('view').addEventListener('scroll',()=>{$('pop').hidden=true;clearTimeout(st);st=setTimeout(()=>{
+ const top=$('view').getBoundingClientRect().top,d=[...all('.page')].find(p=>p.getBoundingClientRect().bottom>top+80);
+ if(d&&db.papers[cur]){db.papers[cur].last=+d.dataset.n;save()}},400)},{passive:true});
 
 /* Select, then tap a colour */
 $('pop').innerHTML=COL.map(c=>`<b data-c="${c}" style="background:${c}"></b>`).join('')+'<button data-copy="1">Copy</button>';
@@ -281,7 +206,7 @@ $('pop').onpointerdown=e=>e.preventDefault();
 $('pop').onclick=e=>{if(e.target.dataset.copy&&pending){navigator.clipboard.writeText(pending.text);$('pop').hidden=true;return say('Copied')}
  const c=e.target.dataset.c;if(!c||!pending)return;
  db.notes.unshift({id:'Q-'+Date.now().toString(36),paper:cur,note:'',tags:'',color:c,style:$('style').value,op:+$('op').value,made:Date.now(),t:Date.now(),...pending});
- log('Note',pending.text.slice(0,90),cur);pending=null;getSelection().removeAllRanges();$('pop').hidden=true;save();redraw();render();autoDrive(cur);say('Saved to Notes');
+ pending=null;getSelection().removeAllRanges();$('pop').hidden=true;dirty.add(cur);save();redraw();render();say('Saved to Notes');
 };
 
 /* Notes: side panel and full page */
@@ -289,13 +214,13 @@ function cite(p={},page){
  const a=p.authors||'Unknown author',y=p.year||'n.d.',d=p.doi?' https://doi.org/'+p.doi:'',s=$('cs').value;
  if(s==='BibTeX')return`@article{${a.split(/[,; ]/)[0]}${p.year||''}, author={${a.replace(/;\s*/g,' and ')}}, title={${p.title}}, journal={${p.journal||''}}, year={${p.year||''}}, doi={${p.doi||''}}}`;
  if(s==='IEEE')return`${a}, “${p.title},” ${p.journal||''}, ${y}${page?', p. '+page:''}.${d}`;
- return`${a} (${y}). ${p.title}.${p.journal?' '+p.journal+'.':''}${d}${page?' (p. '+page+')':''}`;
+ return`${a} (${y}). ${p.title}. ${p.journal||''}.${d}${page?' (p. '+page+')':''}`;
 }
 const card=(n,full)=>`<div class="note" data-id="${esc(n.id)}" style="border-color:${esc(n.color||COL[0])}"><q>${esc(n.text)}</q><small>Page ${esc(n.page||'?')}, ${esc(n.id)}</small>
 <textarea rows="2" data-k="note" placeholder="Why did I save this?">${esc(n.note)}</textarea>
 ${full?`<input data-k="tags" placeholder="Tags" value="${esc(n.tags)}"><p><small>${esc(cite(db.papers[n.paper],n.page))}</small></p><label class="mute">Remind me <input type="datetime-local" data-k="remind" value="${esc(n.remind)}"></label>`:''}
 <div class="row" style="margin-top:8px"><button data-a="go">Show</button><button data-a="copy">Copy</button><button data-a="del">Delete</button></div></div>`;
-const picked=()=>{const q=$('q').value.toLowerCase();return db.notes.filter(n=>($('scope').value==='all'||($('scope').value==='cur'?n.paper===cur:db.papers[n.paper]?.folder===$('scope').value.slice(2)))&&(!q||JSON.stringify([n,db.papers[n.paper]]).toLowerCase().includes(q)))};
+const picked=()=>{const q=$('q').value.toLowerCase();return db.notes.filter(n=>($('scope').value==='all'||n.paper===cur)&&(!q||JSON.stringify([n,db.papers[n.paper]]).toLowerCase().includes(q)))};
 const groups=l=>[...new Set(l.map(n=>n.paper))].map(i=>[db.papers[i]||{title:'Paper'},l.filter(n=>n.paper===i).sort((a,b)=>a.page-b.page)]);
 function render(){
  if(view==='notes')$('list').innerHTML=groups(picked()).map(([p,l])=>`<h3>${esc(p.title)}</h3>`+l.map(n=>card(n,1)).join('')).join('')||'<p class="mute">No notes yet. Select a line in a paper and tap a colour.</p>';
@@ -307,7 +232,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k,n=k&&find(e.tar
 document.addEventListener('click',async e=>{
  const a=e.target.dataset.a,n=a&&find(e.target);if(!n)return;
  if(a==='copy'){navigator.clipboard.writeText(`“${n.text}”\n${cite(db.papers[n.paper],n.page)}`);say('Copied')}
- if(a==='del'&&confirm('Delete this note?')){db.gone.push(n.id);db.notes=db.notes.filter(x=>x!==n);save();autoDrive(n.paper);redraw();render()}
+ if(a==='del'&&confirm('Delete this note?')){db.gone.push(n.id);db.notes=db.notes.filter(x=>x!==n);dirty.add(n.paper);save();redraw();render()}
  if(a==='go'){
   if(n.paper!==cur){const b=await store('readonly',s=>s.get(n.paper));if(!b)return say('Open that PDF first');await open(b)}
   show('read');setTimeout(()=>$('view').children[n.page-1]?.scrollIntoView(),100)}
@@ -315,25 +240,28 @@ document.addEventListener('click',async e=>{
 setInterval(()=>db.notes.forEach(n=>{if(n.remind&&n.done!==n.remind&&new Date(n.remind)<=new Date()){n.done=n.remind;n.t=Date.now();save();alert('Reminder: '+n.text.slice(0,200)+'\n'+n.note)}}),20000);
 
 /* Reports */
+const ask=d=>(prompt('Title for this export:',d)||'').trim();
+const safe=t=>t.replace(/[\\/:*?"<>|']/g,' ').slice(0,90);
 function report(type){
- const l=picked();if(!l.length)return say('No notes to export');const G=groups(l);
+ const l=picked();if(!l.length)return say('No notes to export');const title=ask('Reading notes');if(!title)return;const G=groups(l);
  const html=`<div style="font-family:Cambria,Georgia,serif;font-size:11pt;line-height:1.5;color:#17263a">
-<table width="100%" style="border-collapse:collapse"><tr><td bgcolor="#17263a" style="background:#17263a;padding:18pt;border-bottom:4pt solid #f2b705;color:#fff"><div style="font-size:24pt;color:#fff"><b>Reading notes</b></div><div style="color:#fff">${esc(user)} | ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} | ${l.length} notes from ${G.length} papers</div></td></tr></table>
+<table width="100%" style="border-collapse:collapse"><tr><td bgcolor="#17263a" style="background:#17263a;padding:18pt;border-bottom:4pt solid #f2b705;color:#fff"><div style="font-size:24pt;color:#fff"><b>${esc(title)}</b></div><div style="color:#fff">${esc(user)} | ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} | ${l.length} notes from ${G.length} papers</div></td></tr></table>
 <h2>Contents</h2><ol>${G.map(([p,g])=>`<li>${esc(p.title)} (${g.length})</li>`).join('')}</ol>`
  +G.map(([p,g],k)=>`<h2 style="color:#0b6e69;border-bottom:1pt solid #d5dde5">${k+1}. ${esc(p.title)}</h2>`+g.map((n,i)=>`<table width="100%" style="border-collapse:collapse;margin-bottom:10pt;break-inside:avoid"><tr><td style="border-left:5pt solid ${esc(n.color||COL[0])};background:#f5f7f9;padding:8pt 12pt"><p><b>${k+1}.${i+1}</b> “${esc(n.text)}” <span style="color:#617084">(p. ${esc(n.page)})</span></p>${n.note?`<p><b>Why it matters:</b> ${esc(n.note)}</p>`:''}${n.tags?`<p style="color:#617084">Tags: ${esc(n.tags)}</p>`:''}</td></tr></table>`).join('')).join('')
- +`<h2>References</h2>${G.map(([p])=>`<p style="margin-left:24pt;text-indent:-24pt">${esc(cite(p))}</p>`).join('')}</div>`;
- log('Export',type==='pdf'?'PDF report':'Word report','');if(type==='pdf'){$('print').innerHTML=html;return setTimeout(print,100)}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:595pt 842pt;margin:56pt}div.S{page:S}</style></head><body><div class="S">'+html+'</div></body></html>'],{type:'application/msword'}));a.download='reading-notes.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ +`<h2>References</h2>${G.map(([p])=>`<p style="margin-left:24pt;text-indent:-24pt">${esc(cite(p))}</p>`).join('')}<p style="text-align:center;color:#617084;margin-top:24pt">Developed by Anindo</p></div>`;
+ if(type==='pdf'){$('print').innerHTML=html;const t=document.title;document.title=safe(title);return setTimeout(()=>{print();document.title=t},100)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:595pt 842pt;margin:56pt}div.S{page:S}</style></head><body><div class="S">'+html+'</div></body></html>'],{type:'application/msword'}));a.download=safe(title)+'.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function excel(){
- const ws=XLSX.utils.json_to_sheet(picked().map(n=>({Paper:db.papers[n.paper]?.title,Page:n.page,Quote:n.text.slice(0,32000),Why:n.note,Tags:n.tags,Citation:cite(db.papers[n.paper],n.page)})));
- ws['!cols']=[40,6,70,40,18,60].map(wch=>({wch}));const b=XLSX.utils.book_new();XLSX.utils.book_append_sheet(b,ws,'Notes');XLSX.writeFile(b,'notes.xlsx');log('Export','Excel sheet','');
+ const l=picked();if(!l.length)return say('No notes to export');const title=ask('Reading notes');if(!title)return;
+ const ws=XLSX.utils.aoa_to_sheet([[title],['Paper','Page','Quote','Why','Tags','Citation'],...l.map(n=>[db.papers[n.paper]?.title,n.page,n.text.slice(0,32000),n.note,n.tags,cite(db.papers[n.paper],n.page)]),[],['Developed by Anindo']]);
+ ws['!cols']=[40,6,70,40,18,60].map(wch=>({wch}));const b=XLSX.utils.book_new();XLSX.utils.book_append_sheet(b,ws,'Notes');XLSX.writeFile(b,safe(title)+'.xlsx');
 }
 
 /* Files and library */
 function library(){$('lib').innerHTML='<option value="">My papers</option>'+Object.entries(db.papers).map(([i,p])=>`<option value="${esc(i)}">${esc(p.title.slice(0,40))}</option>`).join('');$('lib').value=cur||''}
 $('lib').onchange=async e=>{const b=e.target.value&&await store('readonly',s=>s.get(e.target.value));if(b)open(b);else say('Open this PDF from your device or Drive')};
-async function add(f){if(!f)return;const b=await f.arrayBuffer();await open(b,f.name);if(token)try{if(folder&&!(await query(`'${folder}' in parents and name='${f.name.replace(/['\\]/g,'\\$&')}'`)).length)await upload(f.name,f,'application/pdf')}catch(e){say('Drive upload failed')}}
+async function add(f){if(!f)return;const b=await f.arrayBuffer();await open(b,f.name);if(dir&&!pcFiles.some(x=>x.name===f.name))try{await write(dir,f.name,f);await scan()}catch(e){say('Could not copy to PC folder')}}
 $('file').onchange=e=>{add(e.target.files[0]);e.target.value=''};
 document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files[0])};
 async function crossref(id){
@@ -343,64 +271,6 @@ async function crossref(id){
   save();library();render()}catch(e){}
 }
 
-/* Google Drive */
-let token='',folder,busy;const API='https://www.googleapis.com/drive/v3/files';
-async function api(u,o={}){const r=await fetch(u,{...o,headers:{...o.headers,Authorization:'Bearer '+token}});if(r.status===401){token='';say('Press Connect Drive again')}if(!r.ok)throw r.status;return r}
-const query=async q=>(await(await api(`${API}?pageSize=1000&fields=files(id,name)&q=${encodeURIComponent(q+' and trashed=false')}`)).json()).files;
-async function upload(name,data,type,id,parent=folder){
- const body=new Blob([`--mm\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(id?{name}:{name,parents:[parent]})}\r\n--mm\r\nContent-Type: ${type}\r\n\r\n`,data,'\r\n--mm--']);
- return (await api(`https://www.googleapis.com/upload/drive/v3/files${id?'/'+id:''}?uploadType=multipart`,{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary=mm'},body})).json();
-}
-function connect(){
- if(token){dd.showModal();return}
- if(!window.google||!window.CONFIG?.driveClientId)return say('Google sign-in is not loaded. Try again.');
- google.accounts.oauth2.initTokenClient({client_id:CONFIG.driveClientId,scope:'https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file',callback:async r=>{
-  if(!r.access_token)return;token=r.access_token;dd.showModal();browse(ls.dfolder||'root');
-  try{folder=(await query("name='Margin Reader' and mimeType='application/vnd.google-apps.folder' and 'root' in parents"))[0]?.id
-   ||(await(await api(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Margin Reader',mimeType:'application/vnd.google-apps.folder'})})).json()).id;
-   await sync();say('Drive connected')}catch(e){say('Notes sync is not available')}
- }}).requestAccessToken();
-}
-const DIR='application/vnd.google-apps.folder';let listing=0;
-async function browse(id){
- const my=++listing;$('dlist').textContent='Loading…';
- try{let all_=[],page='';
-  const q=(id?`'${id}' in parents`:'sharedWithMe')+` and trashed=false and (mimeType='application/pdf' or mimeType='${DIR}')`;
-  do{const j=await(await api(`${API}?pageSize=1000&orderBy=folder,name&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=nextPageToken,files(id,name,mimeType)&q=${encodeURIComponent(q)}${page?'&pageToken='+page:''}`)).json();all_.push(...j.files);page=j.nextPageToken}while(page);
-  if(my!==listing)return;if(id)ls.dfolder=id;
-  $('dlist').innerHTML=all_.map(f=>`<button data-id="${esc(f.id)}" data-d="${f.mimeType===DIR?1:''}">${f.mimeType===DIR?'📁':'📄'} ${esc(f.name)}</button>`).join('')||'No PDFs or folders here.';filterDrive();
- }catch(e){if(my===listing)$('dlist').textContent='Could not open this folder. Check the link and your access, or press Connect Drive again.'}
-}
-function openLink(){const v=$('link').value.trim(),id=(v.match(/folders\/([\w-]+)/)||v.match(/[?&]id=([\w-]+)/)||v.match(/^([\w-]{10,})$/)||[])[1];if(id)browse(id);else $('dlist').textContent='That is not a Drive folder link.'}
-const filterDrive=()=>{const q=$('dq').value.toLowerCase();all('#dlist button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))};
-$('dlist').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{id,d}=b.dataset;if(d){$('dq').value='';return browse(id)}
- dd.close();say('Downloading…');try{await open(await(await api(`${API}/${id}?alt=media&supportsAllDrives=true`)).arrayBuffer(),b.textContent.slice(3))}catch(x){say('Could not open the file')}};
-async function sync(){
- if(!token||!folder||busy)return;busy=1;
- try{const f=(await query(`'${folder}' in parents and name='margin-data.json'`))[0];
-  if(f)merge(await(await api(`${API}/${f.id}?alt=media`)).json());
-  ls[KEY]=JSON.stringify(db);await upload('margin-data.json',ls[KEY],'application/json',f?.id);library();redraw();
-  if(!document.activeElement.dataset.k)render();
- }catch(e){say('Sync failed, notes are safe here')}busy=0;
-}
-for(const id of ['style','op','cs','scope']){const el=$(id);el.value=ls['s-'+id]||el.value;el.addEventListener('change',()=>ls['s-'+id]=el.value)}
-const bar=document.querySelector('.rd');document.body.append(bar);
-const folders=()=>db.folders||[];
-function folderUI(){const opt=(v,t,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`,F=folders(),p=db.papers[cur];
- $('pf').innerHTML=opt('','No folder',p?.folder||'')+F.map(f=>opt(f,'📁 '+f,p?.folder)).join('');
- const sc=ls['s-scope']||$('scope').value;$('scope').innerHTML=opt('all','All papers',sc)+opt('cur','Current paper',sc)+F.map(f=>opt('f:'+f,'📁 '+f,sc)).join('')}
-function move(id,f){const p=db.papers[id];if(!p)return;p.folder=f;save();folderUI();recent();autoDrive(id);say(f?'Moved to '+f:'Removed from folder')}
-function newFolder(){const n=(prompt('Folder name (for example: Thesis)')||'').trim().slice(0,50);if(!n)return;db.folders=[...new Set([...folders(),n])];db.delF=(db.delF||[]).filter(x=>x!==n);ls.folder=n;save();folderUI();recent()}
-function delFolder(){const n=ls.folder;if(!n||!confirm(`Delete folder "${n}"? Papers and notes stay.`))return;db.folders=folders().filter(x=>x!==n);(db.delF||=[]).push(n);Object.values(db.papers).forEach(p=>{if(p.folder===n)p.folder=''});ls.folder='';save();folderUI();recent()}
-const oldRecent=recent;recent=function(){oldRecent();if(ls.folder&&!folders().includes(ls.folder))ls.folder='';const F=ls.folder||'';
- const list=Object.entries(db.papers).filter(([,p])=>!F||p.folder===F).sort((a,b)=>(b[1].seen||0)-(a[1].seen||0));
- $('lb').innerHTML=`<div class="row"><h2 style="margin:0 auto 0 0">My library</h2><button onclick="newFolder()">＋ New folder</button></div>
-<div class="row">${['',...folders()].map(f=>`<button data-f="${esc(f)}" class="${f===F?'on':''}">${f?'📁 '+esc(f):'All papers'}</button>`).join('')}${F?'<button class="danger" onclick="delFolder()">Delete folder</button>':''}</div>
-${list.map(([i,p])=>`<div class="paper"><button data-p="${esc(i)}"><b>${esc(p.title)}</b><br><small>${db.notes.filter(n=>n.paper===i).length} highlights | page ${p.last||1} of ${p.pages||'?'}</small></button><select data-m="${esc(i)}" aria-label="Move to folder"><option value="">No folder</option>${folders().map(f=>`<option${p.folder===f?' selected':''}>${esc(f)}</option>`).join('')}</select><button data-dl="${esc(i)}" title="Download highlighted PDF">⬇</button></div>`).join('')||'<p class="mute">No papers here yet. Open a PDF now to add it here, or go to All papers and move one in.</p>'}
-<div class="row"><label><input type="checkbox" id="auto" ${ls.auto?'checked':''}> Auto-save highlighted PDFs to Drive</label><button onclick="saveAll()">Save these to Drive now</button></div>`};
-$('lb').addEventListener('click',e=>{const{f,dl}=e.target.closest('button')?.dataset||{};if(dl)downloadMarked(dl);else if(f!==undefined){ls.folder=f;recent()}});
-$('lb').addEventListener('change',e=>{if(e.target.dataset.m)move(e.target.dataset.m,e.target.value);if(e.target.id==='auto'){ls.auto=e.target.checked?1:'';if(ls.auto){if(!token)connect();else saveAll()}}});
-$('pf').onchange=e=>move(cur,e.target.value);
 async function marked(id){
  const buf=await store('readonly',s=>s.get(id));if(!buf)throw 0;
  const{PDFDocument,rgb,BlendMode}=PDFLib,out=await PDFDocument.load(buf.slice(0)),src=await pdfjsLib.getDocument({data:buf.slice(0),isEvalSupported:false}).promise;
@@ -411,27 +281,64 @@ async function marked(id){
   if(st!=='Highlight'){const[a,b]=pt(x,y+h),[d,e]=pt(x+w,y+h);pg.drawLine({start:{x:a,y:b},end:{x:d,y:e},thickness:1.5,color})}}
  src.destroy();return out.save();
 }
-const fname=p=>(p.title||'paper').replace(/[\\/:*?"<>|']/g,' ').slice(0,90)+' - highlighted.pdf';
-async function downloadMarked(id){if(!id)return;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await marked(id)],{type:'application/pdf'}));a.download=fname(db.papers[id]);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(e){say('Cannot save this PDF. It may be protected, or not stored on this device.')}}
-const dirs={};
-async function subdir(n){if(!n)return folder;return dirs[n]||=(await query(`'${folder}' in parents and name='${n.replace(/['\\]/g,'\\$&')}' and mimeType='${DIR}'`))[0]?.id||(await(await api(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,mimeType:DIR,parents:[folder]})})).json()).id}
-let queue=Promise.resolve();
-function toDrive(id){return queue=queue.then(async()=>{const p=db.papers[id];if(!p||!token||!folder)return;
- try{const data=await marked(id),dir=await subdir(p.folder),k='dv-'+folder+id;let old=JSON.parse(ls[k]||'null');
-  if(old){try{if(old.dir!==dir)await api(`${API}/${old.id}?addParents=${dir}&removeParents=${old.dir}`,{method:'PATCH'});await upload(fname(p),data,'application/pdf',old.id)}catch(e){if(e!==404)throw e;old=null}}
-  const fid=old?old.id:(await upload(fname(p),data,'application/pdf',null,dir)).id;ls[k]=JSON.stringify({id:fid,dir});say('Saved to Drive')}catch(e){say('Could not save to Drive')}})}
-const wait={};function autoDrive(id){if(!ls.auto||!id)return;if(!token||!folder)return say('Press Drive to resume auto-save');clearTimeout(wait[id]);wait[id]=setTimeout(()=>toDrive(id),4000)}
-async function saveAll(){if(!token||!folder)return connect();const F=ls.folder;for(const[i,p]of Object.entries(db.papers))if(!F||p.folder===F)await toDrive(i)}
-function toggleBar(){ls.nobar=document.body.classList.toggle('nobar')?1:''}
-if(ls.nobar)document.body.classList.add('nobar');
-const root=document.documentElement.style;if(ls.sw)root.setProperty('--sw',ls.sw);if(ls.sh)root.setProperty('--sh',ls.sh);
-$('grip').onpointerdown=e=>{e.preventDefault();const g=e.target;g.setPointerCapture(e.pointerId);
- g.onpointermove=m=>{const small=innerWidth<=800,v=small?Math.max(120,Math.min(innerHeight*.7,innerHeight-m.clientY-bar.offsetHeight-20))+'px':Math.max(220,Math.min(innerWidth*.6,innerWidth-m.clientX))+'px';ls[small?'sh':'sw']=v;root.setProperty(small?'--sh':'--sw',v)};
- g.onpointerup=g.onpointercancel=()=>{g.onpointermove=null;if(innerWidth>800)fit()}};
-folderUI();
-const resume=ls.at;
-new ResizeObserver(()=>document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px')).observe(bar);
-let wide=innerWidth,rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===wide)return;wide=innerWidth;$('side').classList.remove('open');$('side').hidden=view!=='read'||!pdf||wide<=800;fit()},250)});
-library();show('read');save();if(resume)openSaved(resume);
+let dir,pcFiles=[],pdfHome=false,queue=Promise.resolve();const dirty=new Set(),OUT='Margin highlighted';
+function mark(d){const q=$('find').value.trim().toLowerCase();d.querySelectorAll('.textLayer span').forEach(x=>x.classList.toggle('hit',!!q&&x.textContent.toLowerCase().includes(q)))}
+const goPage=n=>$('view').children[n-1]?.scrollIntoView();
+$('pg').onchange=e=>goPage(+e.target.value);
+$('find').onkeydown=async e=>{if(e.key!=='Enter'||!pdf)return;const q=e.target.value.trim().toLowerCase();all('.page').forEach(mark);if(!q)return;const N=pdf.numPages,at=+$('pg').value||0;
+ for(let i=1;i<=N;i++){const n=(at+i-1)%N+1,t=await(await pdf.getPage(n)).getTextContent();if(t.items.map(x=>x.str).join('').toLowerCase().includes(q)){$('pg').value=n;goPage(n);return say('Found on page '+n)}}say('Not found')};
+$('view').addEventListener('scroll',()=>{const top=$('view').getBoundingClientRect().top,d=[...all('.page')].find(p=>p.getBoundingClientRect().bottom>top+80);if(d)$('pg').value=d.dataset.n},{passive:true});
+async function write(h,name,data){const w=await(await h.getFileHandle(name,{create:true})).createWritable();await w.write(data);await w.close()}
+function pcSave(){if(!dir)return;return queue=queue.then(async()=>{try{await write(dir,'margin-data.json',JSON.stringify(db));
+ for(const id of [...dirty]){const p=db.papers[id];let h=await dir.getDirectoryHandle(OUT,{create:true});if(p.folder)h=await h.getDirectoryHandle(safe(p.folder),{create:true});await write(h,safe(p.title)+' '+id.slice(2)+'.pdf',await marked(id));dirty.delete(id)}
+ say('Saved to PC')}catch(e){say('Could not save to PC folder')}})}
+async function scan(){const out=[];const walk=async(h,path)=>{for await(const[n,x]of h.entries()){if(x.kind==='directory'){if(n!==OUT)await walk(x,path+n+'/')}else if(/\.pdf$/i.test(n))out.push({name:n,path:path+n,x})}};await walk(dir,'');pcFiles=out.sort((a,b)=>a.path.localeCompare(b.path));lib()}
+async function connectPC(){
+ if(!window.showDirectoryPicker)return say('This browser cannot connect folders. Use Chrome or Edge on a PC.');
+ try{let h=!dir&&await store('readonly',s=>s.get('dir')).catch(()=>0);
+  if(!h||(await h.requestPermission?.({mode:'readwrite'})??'granted')!=='granted')h=await showDirectoryPicker({mode:'readwrite'});
+  dir=h;await store('readwrite',s=>s.put(h,'dir'));ls.dir=h.name||'PC folder';
+  try{merge(JSON.parse(await(await(await h.getFileHandle('margin-data.json')).getFile()).text()))}catch(e){}
+  db.notes.forEach(n=>dirty.add(n.paper));for(const i of [...dirty])if(!await store('readonly',s=>s.count(i)))dirty.delete(i);
+  $('pcb').textContent='📁 '+h.name;library();render();await scan();await pcSave();
+ }catch(e){if(e.name!=='AbortError')say('Could not connect this folder')}
+}
+function lib(){const P=Object.entries(db.papers),F=db.folders||[];
+ $('lb').innerHTML=(pcFiles.length?`<h3>PDFs in ${esc(dir.name)}</h3>`+pcFiles.map((f,i)=>`<div class="paper"><button data-f="${i}">${esc(f.path)}</button></div>`).join(''):ls.dir&&!dir?`<p><button onclick="connectPC()">Reconnect folder "${esc(ls.dir)}"</button></p>`:'')
+ +`<h3>My papers</h3><button onclick="newFolder()">New folder</button>`+[...F,''].map(f=>{const l=P.filter(([,p])=>(p.folder||'')===f);return(f||F.length?`<h3>${esc(f||'Not in a folder')}</h3>`:'')+l.map(([i,p])=>`<div class="paper"><button data-p="${esc(i)}">${esc(p.title)} <small>page ${p.last||1}</small></button><select data-m="${esc(i)}" aria-label="Folder"><option value="">No folder</option>${F.map(n=>`<option${p.folder===n?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`).join('')}).join('')
+ +(P.length?'<p><button onclick="clearAll()">Clear all data</button></p>':'')}
+function newFolder(){const n=ask('');if(n){db.folders=[...new Set([...(db.folders||[]),safe(n)])];save();lib()}}
+$('lb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{p,f}=b.dataset;
+ if(f){const x=await pcFiles[f].x.getFile();open(await x.arrayBuffer(),x.name)}
+ if(p){const buf=await store('readonly',s=>s.get(p));if(buf)open(buf);else say('Open this PDF again from your device')}};
+$('lb').onchange=e=>{const i=e.target.dataset.m;if(i){db.papers[i].folder=e.target.value;if(db.notes.some(n=>n.paper===i))dirty.add(i);save();lib()}};
+async function clearAll(){if(!confirm('Delete all notes and saved papers from this browser? Files in your PC folder stay.'))return;clearTimeout(timer);try{await store('readwrite',s=>s.clear())}catch(e){}ls.removeItem(KEY);ls.dir='';location.reload()}
+async function exportPDF(){if(!pdf||!cur)return say('Open a PDF first');const id=cur,title=ask(db.papers[id].title);if(!title)return;
+ try{const out=await PDFLib.PDFDocument.load(await marked(id)),pg=out.getPage(out.getPageCount()-1),box=pg.getCropBox();out.setTitle(title);
+  pg.drawText('Developed by Anindo',{x:box.x+box.width/2-45,y:box.y+14,size:9,color:PDFLib.rgb(.4,.45,.5)});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'}));a.download=safe(title)+'.pdf';a.click()}catch(e){say('Cannot export this PDF. It may be protected.')}}
+let wide=innerWidth,rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==wide){wide=innerWidth;if(!$('view').hidden)fit()}},250)});
+/* Themes, focus, contents, read aloud, progress, shortcuts */
+const THEMES=['Paper','Sepia','Night'];
+function setTheme(t){document.body.classList.toggle('dark',t==='Night');document.body.classList.toggle('sepia',t==='Sepia');ls.theme=t;ls.dark=t==='Night'?1:'';$('th').textContent='Theme: '+t}
+const theme=()=>setTheme(THEMES[(THEMES.indexOf(ls.theme)+1)%3]);
+setTheme(ls.theme||(ls.dark?'Night':'Paper'));
+function focusMode(){if(!document.body.classList.contains('focus')&&$('view').hidden)return say('Open a PDF first');document.body.classList.toggle('focus');setTimeout(fit,50)}
+async function toc(){if(!pdf)return say('Open a PDF first');const doc=pdf,box=$('toc_');box.innerHTML='';
+ const add=(label,go,depth=0)=>{const b=document.createElement('button');b.textContent=label;b.style.paddingLeft=12+depth*16+'px';b.onclick=()=>{$('tocd').close();show('read');go()};box.append(b)};
+ const walk=(items,depth)=>items.forEach(i=>{add(i.title,async()=>{try{const d=typeof i.dest==='string'?await doc.getDestination(i.dest):i.dest;goPage(await doc.getPageIndex(d[0])+1)}catch(e){say('This link could not be opened')}},depth);walk(i.items||[],depth+1)});
+ const o=await doc.getOutline();if(o?.length)walk(o,0);else for(let n=1;n<=doc.numPages;n++)add('Page '+n,()=>goPage(n));$('tocd').showModal()}
+let talking=0;
+async function speak(){const S=window.speechSynthesis;if(!S)return say('Read aloud is not supported here');
+ const stop=()=>{talking=0;$('tts').textContent='Read aloud'};if(talking){S.cancel();return stop()}
+ let t=String(getSelection()).trim()||pending?.text;if(!t){if(!pdf)return say('Open a PDF first');t=(await(await pdf.getPage(+$('pg').value||1)).getTextContent()).items.map(i=>i.str).join(' ')}
+ const parts=t.match(/[^.!?]+[.!?]*/g);if(!parts)return say('No readable text on this page');talking=1;$('tts').textContent='Stop reading';
+ parts.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='en-US';if(i===parts.length-1)u.onend=stop;S.speak(u)})}
+let tick;$('view').addEventListener('scroll',()=>{tick||=requestAnimationFrame(()=>{tick=0;const v=$('view');$('bar').style.transform=`scaleX(${v.scrollTop/(v.scrollHeight-v.clientHeight||1)})`})},{passive:true});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,dialog'))return;
+ if(e.key==='Escape'){if(document.body.classList.contains('focus'))focusMode();return}
+ const p=+$('pg').value||1,a={o:()=>$('file').click(),'/':()=>$('find').focus(),ArrowRight:()=>goPage(p+1),ArrowLeft:()=>goPage(p-1),'+':()=>zoom(scale*1.2),'=':()=>zoom(scale*1.2),'-':()=>zoom(scale/1.2),t:theme,f:focusMode,n:()=>show('notes')}[e.key.length>1?e.key:e.key.toLowerCase()];
+ if(a){e.preventDefault();a()}});
+library();show('home');save();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
