@@ -1,734 +1,257 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Margin: research paper reader</title>
-<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="logo.svg"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg"><link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-:root{--bg:#e6ebef;--card:#fff;--ink:#17263a;--mute:#5d6b7c;--line:#cbd4dd;--acc:#0b6e69;--mark:#f2b705}
-[data-theme=dark]{--bg:#101a26;--card:#1a2737;--ink:#e7eef5;--mute:#9aaabb;--line:#304157;--acc:#4cc3b8;color-scheme:dark}
-*{box-sizing:border-box}
+:root{--bg:#e9edf1;--card:#fff;--ink:#17263a;--mute:#617084;--line:#d5dde5;--acc:#0b6e69}
+.dark{--bg:#0e1722;--card:#182536;--ink:#e8eef5;--mute:#97a8ba;--line:#2c3e54;--acc:#4cc3b8;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px Figtree,system-ui,sans-serif}
-header,.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-header{padding:8px;background:var(--card);border-bottom:1px solid var(--line)}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
-button{cursor:pointer}button:hover{border-color:var(--acc)}
-.main{background:var(--acc);color:var(--card);border-color:var(--acc)}
+button,input,select,textarea,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button{cursor:pointer;transition:border-color .15s,transform .1s}button:hover{border-color:var(--acc)}button:active{transform:scale(.96)}
+.main{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
+header,.row{display:flex;gap:8px;align-items:center}
+header{padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}header>*{flex:none}
+.row{flex-wrap:wrap}.on{border-color:var(--acc);color:var(--acc);font-weight:600}
 main{flex:1;display:flex;min-height:0}
-#view{flex:1;overflow:auto;padding:12px}
-aside{width:380px;overflow:auto;padding:12px;border-left:1px solid var(--line)}
-.page{position:relative;margin:0 auto 12px;background:#fff}
+#view{flex:1;overflow:auto;padding:12px;touch-action:pan-x pan-y}
+#side{width:340px;overflow:auto;padding:12px;border-left:1px solid var(--line)}
+#notes{flex:1;overflow:auto;padding:20px}#notes>div{max-width:780px;margin:auto}
+.page{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 2px 12px #0002}
 .page canvas{width:100%;height:100%;display:block}
+.dark canvas{filter:invert(.9) hue-rotate(180deg)}
 .textLayer{position:absolute;inset:0;overflow:hidden;line-height:1}
 .textLayer span,.textLayer br{position:absolute;color:transparent;white-space:pre;transform-origin:0 0}
 ::selection{background:#0b6e6955}
-.u{position:absolute;border-bottom:2px solid var(--mark);background:#f2b70522;pointer-events:none}
-.note{background:var(--card);border-left:4px solid var(--mark);padding:10px;margin:10px 0}
-.note q{font:15px/1.55 Literata,serif;display:block}
-.note small,.hint{color:var(--mute)}
-textarea,aside input{width:100%;margin:4px 0}
-#save{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:none}
-#toggle{display:none}
-.empty{max-width:460px;margin:10vh auto;text-align:center}
-.empty h1{font:600 28px Literata,serif}
-@media(max-width:800px){
-aside{display:none;width:100%;border:0}
-body.notes aside{display:block}body.notes #view{display:none}
-#toggle{display:block;margin:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-}
-header input,header select{max-width:170px}
-dialog{max-width:440px;width:92%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
-dialog input{width:100%;margin:4px 0 10px}
-@media(max-width:800px){header{flex-wrap:nowrap;overflow-x:auto}header>*{flex:none}}
-</style>
-</head>
-<body>
-<header>
-<button class="main" onclick="file.click()">Open PDF</button>
-<input type="file" id="file" accept="application/pdf" hidden>
-<button onclick="openURL()">Open link</button>
+.u{position:absolute;pointer-events:none}
+.note{background:var(--card);border-left:5px solid;border-radius:10px;padding:12px;margin:10px 0}
+.note q{display:block;font:15px/1.6 Literata,serif}
+textarea,.note input:not([type]){width:100%;margin-top:8px}
+small,.mute{color:var(--mute)}
+#pop{position:fixed;z-index:5;display:flex;gap:6px;padding:8px;background:var(--card);border-radius:30px;box-shadow:0 6px 24px #0004}
+#pop b{width:28px;height:28px;border-radius:50%;cursor:pointer}
+#home{margin:auto;text-align:center;padding:24px;max-width:460px}
+h1,h2,h3{font-family:Literata,serif}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:4px}
+@media(max-width:800px){#side{display:none}#view{padding:6px}#pop{left:50%!important;top:auto!important;bottom:20px;transform:translateX(-50%)}}
+@media print{body{display:block;height:auto;background:#fff;color:#000}body>*:not(#print){display:none!important}#print{display:block!important}}
+</style></head><body>
+<header><img src="logo.svg" width="30" height="30" alt="Margin">
+<button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
+<button id="tRead" onclick="show('read')">Reader</button><button id="tNotes" onclick="show('notes')">Notes</button>
 <select id="lib" aria-label="My papers"></select>
-<button onclick="zoom(.85)" aria-label="Zoom out">−</button>
-<button onclick="zoom(1.18)" aria-label="Zoom in">+</button>
-<input id="pg" type="number" min="1" placeholder="Page" style="width:80px">
-<button onclick="theme()">Light / dark</button>
-</header>
+<button onclick="zoom(scale/1.2)" aria-label="Zoom out">−</button><button onclick="fit()">Fit</button><button onclick="zoom(scale*1.2)" aria-label="Zoom in">+</button>
+<select id="style" aria-label="Pen style"><option>Underline</option><option>Highlight</option><option>Both</option></select>
+<input type="range" id="op" min="10" max="90" value="35" title="Highlight opacity" style="width:80px">
+<button onclick="connect()">Connect Drive</button><select id="drive" hidden aria-label="Drive PDFs"></select>
+<button onclick="dark()">Light / dark</button><button id="who" title="Change username"></button></header>
 <main>
-<div id="view"></div>
-<aside>
-<details><summary><b>Citation details</b></summary>
-<input id="m_authors" placeholder="Authors: Paul, A. S.; Roy, D. K.">
-<input id="m_year" placeholder="Year">
-<input id="m_title" placeholder="Title">
-<input id="m_journal" placeholder="Journal">
-<input id="m_doi" placeholder="DOI">
-<button onclick="crossref()">Fill from DOI</button>
-</details>
-<div class="row" style="margin-top:8px">
-<select id="style"><option>APA</option><option>IEEE</option><option>BibTeX</option></select>
-<button onclick="manual()">Add quote</button>
-<button onclick="exportNotes()">Export notes</button>
-<button onclick="backup()">Backup</button>
-<button onclick="restore.click()">Restore</button>
-<input type="file" id="restore" accept=".json" hidden>
-</div>
-<input id="q" type="search" placeholder="Search all notes, tags or IDs">
-<div id="list"></div>
-<details><summary><b>Save lines from websites</b></summary>
-<p class="hint">Drag this link to your bookmarks bar. Select text on a paper’s web page, then click the bookmark.</p>
-<a id="clip">Save to Margin</a>
-<p><button onclick="copy(clip.href)">Copy bookmarklet (for phone)</button></p>
-</details>
-</aside>
+<div id="home"><img src="logo.svg" width="80" alt=""><h1>Read. Underline. Remember.</h1><p class="mute">Open a PDF or drop it here.</p><button class="main" onclick="file.click()">Open PDF</button></div>
+<div id="view" hidden></div><aside id="side" hidden></aside>
+<div id="notes" hidden><div>
+<div class="row"><h2 style="margin-right:auto">My notes</h2><button class="main" onclick="report('pdf')">PDF report</button><button class="main" onclick="report('word')">Word report</button><button onclick="excel()">Excel</button></div>
+<div class="row"><select id="scope"><option value="all">All papers</option><option value="cur">Current paper</option></select><select id="cs"><option>APA</option><option>IEEE</option><option>BibTeX</option></select><input id="q" type="search" placeholder="Search notes"></div>
+<div id="list"></div></div></div>
 </main>
-<button id="toggle">Show notes / paper</button>
-<button id="save" class="main">Underline and save</button>
-<script>
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const $=id=>document.getElementById(id),KEY='margin-v1'+(localStorage.uid?'-'+localStorage.uid:''),F=['authors','year','title','journal','doi'];
-const load=()=>{try{return JSON.parse(localStorage[KEY])}catch(e){return{papers:{},notes:[]}}};
-let db=load(),cur=null,pdf=null,scale=1.3,obs,pending=null;
-const persist=()=>{try{localStorage[KEY]=JSON.stringify(db)}catch(e){alert('Storage full. Download a backup.')}};
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=p=>p+'-'+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,4);
-const copy=t=>navigator.clipboard.writeText(t).catch(()=>prompt('Copy this:',t));
-
-/* PDF files stay in this browser (IndexedDB) */
-const idb=new Promise((ok,no)=>{const r=indexedDB.open('margin',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
-const store=async(mode,fn)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=no})};
-
-async function openData(buf){
- try{
-  const doc=await pdfjsLib.getDocument({data:buf.slice(0),isEvalSupported:false}).promise;
-  const id='P-'+doc.fingerprints[0].slice(0,8);
-  pdf=doc;cur=id;
-  if(!db.papers[id]){
-   const i=(await doc.getMetadata()).info||{};
-   const text=(await (await doc.getPage(1)).getTextContent()).items.map(x=>x.str).join(' ');
-   const doi=(text.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]+$/,'');
-   db.papers[id]={title:i.Title||'Untitled paper',authors:i.Author||'',year:'',journal:'',doi};
-   persist();if(doi)crossref();
-  }
-  store('readwrite',s=>s.put(buf,id)).catch(()=>{});
-  refresh();pages();
- }catch(e){alert('Could not open this PDF.')}
-}
-$('file').onchange=async e=>{const f=e.target.files[0];if(f)openData(await f.arrayBuffer())};
-document.ondragover=e=>e.preventDefault();
-document.ondrop=async e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)openData(await f.arrayBuffer())};
-async function openURL(){
- const u=prompt('Direct PDF link (open access):');if(!u)return;
- try{const r=await fetch(u);if(!r.ok)throw 0;openData(await r.arrayBuffer())}
- catch(e){alert('This site blocks direct loading. Download the PDF, then use Open PDF.')}
-}
-$('lib').onchange=async e=>{
- cur=e.target.value||null;pdf=null;
- const b=cur&&await store('readonly',s=>s.get(cur));
- if(b)openData(b);else{refresh();empty()}
-};
-
-/* Only pages near the screen are drawn, which keeps scrolling smooth */
-async function pages(){
- obs&&obs.disconnect();const v=$('view'),doc=pdf,run=pages.run=(pages.run||0)+1;
- const base=(await doc.getPage(1)).getViewport({scale:1});
- if(run!==pages.run)return;v.innerHTML='';
- if(innerWidth<800&&!pages.fit){scale=(v.clientWidth-24)/base.width;pages.fit=1}
- obs=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
-  if(e.isIntersecting){if(!d.on){d.on=1;draw(d,doc)}}else if(d.on){d.on=0;d.innerHTML=''}
- }),{root:v,rootMargin:'800px'});
- for(let n=1;n<=doc.numPages;n++){
-  const d=document.createElement('div');d.className='page';d.dataset.n=n;
-  d.style.cssText=`width:${base.width*scale}px;height:${base.height*scale}px;--scale-factor:${scale}`;
-  v.append(d);obs.observe(d);
- }
-}
-async function draw(d,doc){
- const p=await doc.getPage(+d.dataset.n),vp=p.getViewport({scale}),r=Math.min(devicePixelRatio,2,Math.sqrt(12e6/(vp.width*vp.height)));
- const c=document.createElement('canvas'),t=document.createElement('div');
- c.width=vp.width*r;c.height=vp.height*r;t.className='textLayer';
- d.style.width=vp.width+'px';d.style.height=vp.height+'px';
- const content=await p.getTextContent();
- if(!d.on)return;
- d.replaceChildren(c,t);
- p.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[r,0,0,r,0,0]});
- pdfjsLib.renderTextLayer({textContentSource:content,container:t,viewport:vp});
- marks(d);
-}
-function marks(d){
- d.querySelectorAll('.u').forEach(x=>x.remove());
- db.notes.filter(n=>n.paper===cur).forEach(n=>(n.rects||[]).filter(r=>r[0]==d.dataset.n).forEach(r=>{
-  const u=document.createElement('div');u.className='u';
-  u.style.cssText=`left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%`;d.append(u);
- }));
-}
-function zoom(f){if(!pdf)return;const v=$('view'),at=v.scrollTop/v.scrollHeight;scale=Math.max(.4,Math.min(4,scale*f));pages().then(()=>v.scrollTop=at*v.scrollHeight)}
-const go=n=>{document.body.classList.remove('notes');document.querySelector(`[data-n="${n}"]`)?.scrollIntoView()};
-$('pg').onchange=e=>go(e.target.value);
-
-document.addEventListener('selectionchange',()=>{
- const s=getSelection(),text=s.toString().replace(/\s+/g,' ').trim();
- if(!text||!s.anchorNode.parentElement.closest('.textLayer')){$('save').style.display='none';return}
- const rects=[...s.getRangeAt(0).getClientRects()].flatMap(r=>{
-  for(const d of document.querySelectorAll('.page')){const b=d.getBoundingClientRect(),y=r.top+r.height/2;
-   if(y>b.top&&y<b.bottom&&r.width>1&&r.height<b.height/10)return[[+d.dataset.n,(r.left-b.left)/b.width,(r.top-b.top)/b.height,r.width/b.width,r.height/b.height]]}
-  return[]});
- pending={text,rects,page:rects[0]?.[0]};$('save').style.display='block';
-});
-$('save').onpointerdown=e=>e.preventDefault();
-$('save').onclick=()=>{add(pending);getSelection().removeAllRanges();document.querySelectorAll('.page').forEach(marks)};
-function add(n){
- if(!cur){cur=uid('P');db.papers[cur]={title:'My quotes'}}
- const id=uid('Q');db.notes.unshift({id,paper:cur,note:'',tags:'',...n});persist();refresh();
- setTimeout(()=>{const a=$(id)?.querySelector('textarea');if(innerWidth>800)a?.focus()});
-}
-function manual(){const text=prompt('Paste the line:');if(text)add({text,page:prompt('Page number (optional):')||''})}
-
-function cite(p,page){
- const a=p.authors||'Unknown author',y=p.year||'n.d.',doi=p.doi?' https://doi.org/'+p.doi:p.url?' '+p.url:'';
- const s=$('style').value;
- if(s==='BibTeX')return`@article{${a.split(/[,; ]/)[0]}${p.year||''},\n  author={${a.replace(/;\s*/g,' and ')}},\n  title={${p.title}},\n  journal={${p.journal||''}},\n  year={${p.year||''}},\n  doi={${p.doi||''}}\n}`;
- if(s==='IEEE')return`${a.replace(/;/g,',')}, “${p.title},” ${p.journal||''}, ${y}${page?', p. '+page:''}.${doi}`;
- return`${a.replace(/;/g,',')} (${y}). ${p.title}. ${p.journal||''}.${doi}${page?' (p. '+page+')':''}`;
-}
-function refresh(){
- $('lib').innerHTML='<option value="">My papers</option>'+Object.entries(db.papers).map(([i,p])=>`<option value="${esc(i)}">${esc(p.title.slice(0,40))}</option>`).join('');
- $('lib').value=cur||'';
- F.forEach(k=>$('m_'+k).value=db.papers[cur]?.[k]||'');
- list();
-}
-function list(){
- const q=$('q').value.toLowerCase();
- const items=db.notes.filter(n=>q?JSON.stringify([n,db.papers[n.paper]]).toLowerCase().includes(q):!cur||n.paper===cur);
- $('list').innerHTML=items.map(n=>`<div class="note" id="${esc(n.id)}"><small>${esc(n.id)}, ${esc(n.paper)}</small><q>${esc(n.text)}</q>
- <p><small>${esc(cite(db.papers[n.paper]||{title:''},n.page))}</small></p>
- <textarea rows="3" data-k="note" placeholder="Why did I save this?">${esc(n.note)}</textarea>
- <input data-k="tags" placeholder="Tags: method, gap, result" value="${esc(n.tags)}">
- <div class="row"><button data-a="copy">Copy with citation</button>${n.rects?.length?'<button data-a="go">Show in paper</button>':''}<button data-a="del">Delete</button></div></div>`).join('')||'<p class="hint">Select a line in the paper and press “Underline and save”.</p>';
-}
-$('list').oninput=e=>{const n=db.notes.find(x=>x.id===e.target.closest('.note').id);n[e.target.dataset.k]=e.target.value;persist()};
-$('list').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
- const n=db.notes.find(x=>x.id===e.target.closest('.note').id);
- if(a==='copy')copy(`“${n.text}”\n${cite(db.papers[n.paper],n.page)}`);
- if(a==='go'){if(n.paper!==cur)alert('Open that paper from “My papers” first.');else go(n.page)}
- if(a==='del'&&confirm('Delete this quote?')){db.notes=db.notes.filter(x=>x!==n);persist();list();document.querySelectorAll('.page').forEach(marks)}
-};
-F.forEach(k=>$('m_'+k).onchange=e=>{if(cur){db.papers[cur][k]=e.target.value;persist();refresh()}});
-$('q').oninput=$('style').onchange=list;
-async function crossref(){
- const id=cur,p=db.papers[id];if(!p?.doi)return;
- try{const m=(await (await fetch('https://api.crossref.org/works/'+encodeURIComponent(p.doi))).json()).message;
-  Object.assign(p,{title:m.title[0],journal:m['container-title']?.[0]||'',year:m.issued['date-parts'][0][0],
-  authors:(m.author||[]).map(a=>`${a.family}, ${(a.given||'').split(/[ -]/).map(x=>x[0]?x[0]+'.':'').join(' ')}`).join('; ')});
-  persist();refresh();
- }catch(e){}
-}
-function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
-function exportNotes(){dl('notes.md',db.notes.filter(n=>!cur||n.paper===cur).map(n=>`## ${n.id}\n> ${n.text}\n\n${cite(db.papers[n.paper],n.page)}\n\nWhy: ${n.note}\nTags: ${n.tags}\n`).join('\n'))}
-function backup(){dl('margin-backup.json',JSON.stringify(db))}
-$('restore').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());
- Object.assign(db.papers,d.papers);const have=new Set(db.notes.map(n=>n.id));db.notes.push(...d.notes.filter(n=>!have.has(n.id)));db.gone=(db.gone||[]).filter(i=>!d.notes.some(n=>n.id===i));persist();refresh()}catch(x){alert('That is not a Margin backup file.')}};
-function theme(t){t=typeof t==='string'?t:document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.theme=t}
-$('toggle').onclick=()=>document.body.classList.toggle('notes');
-function empty(){$('view').innerHTML='<div class="empty"><h1>Read, underline, remember why.</h1><p>Open a PDF or drop it here. Files and notes stay in this browser.</p></div>'}
-
-/* Web clipper */
-$('clip').href='javascript:'+encodeURIComponent(`(()=>{const m=n=>[...document.querySelectorAll('meta[name="'+n+'"]')].map(e=>e.content);const d={text:String(getSelection())||prompt('Paste the line'),title:m('citation_title')[0]||document.title,authors:m('citation_author').join('; '),year:((m('citation_publication_date')[0]||m('citation_date')[0]||'').match(/\\d{4}/)||[''])[0],journal:m('citation_journal_title')[0]||'',doi:m('citation_doi')[0]||'',url:location.href};if(d.text)open('${location.origin+location.pathname}#clip='+encodeURIComponent(JSON.stringify(d)))})()`);
-function clipped(){
- if(!location.hash.startsWith('#clip='))return;
- try{const {text,...p}=JSON.parse(decodeURIComponent(location.hash.slice(6)));history.replaceState(null,'',location.pathname);
-  if(!confirm('Save this line?\n\n'+text.slice(0,200)))return;
-  let id=Object.keys(db.papers).find(k=>p.doi&&db.papers[k].doi===p.doi||db.papers[k].url===p.url);
-  if(!id){id=uid('W');db.papers[id]=p}
-  cur=id;pdf=null;add({text,page:''});document.body.classList.add('notes');
- }catch(e){}
-}
-onhashchange=clipped;
-onstorage=()=>{db=load();list()};
-theme(localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-empty();refresh();clipped();
-</script>
+<footer>Developed by Anindo<span id="msg" role="status"></span></footer>
+<div id="pop" hidden></div><div id="print" hidden></div>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <script>
-/* Google Drive storage and extras */
-let token='',busy=false,last='';
-const API='https://www.googleapis.com/drive/v3/files',ls=localStorage;
-const header=document.querySelector('header');
-header.insertAdjacentHTML('beforeend',`<button onclick="connect()">Connect Drive</button><select id="drive" aria-label="Drive PDFs"><option value="">Drive PDFs</option></select><button onclick="linkToPDF()">Link to Drive PDF</button><button onclick="saveCurrent()">Save to Drive</button><select id="color" aria-label="Underline colour"><option value="#f2b705">Yellow: key idea</option><option value="#2e9e5b">Green: method</option><option value="#d6455d">Red: gap</option><option value="#3b7ddd">Blue: result</option></select><button onclick="csv()">Review table (CSV)</button><button onclick="setup(true)">Drive setup</button><span id="status" class="hint" role="status"></span>`);
-const say=t=>$('status').textContent=t;
-
-function setup(force){
- if(force||!ls.client)ls.client=(prompt('Google OAuth Client ID:',ls.client||'')||'').trim();
- if(force||!ls.folder){const f=prompt('Drive folder link:',ls.folder||'')||'';ls.folder=(f.match(/folders\/([\w-]+)/)||[0,f.trim()])[1];ls.removeItem('seen')}
- return ls.client&&ls.folder;
+const $=i=>document.getElementById(i),ls=localStorage,all=s=>document.querySelectorAll(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=t=>$('msg').textContent=t?' | '+t:'';
+const COL=['#f2b705','#ef7d22','#d6455d','#e655a6','#8e5bd1','#3b7ddd','#12a5a5','#2e9e5b','#8a6d4b','#17263a'];
+let user=ls.mname||'';
+while(!user)user=(prompt('Choose a username:')||'').trim().slice(0,30);
+ls.mname=user;$('who').textContent=user;
+const KEY='margin-u-'+user.toLowerCase();
+let db={papers:{},notes:[],gone:[]};
+function merge(d){
+ const m=new Map(db.notes.map(n=>[n.id,n])),gone=new Set([...db.gone,...(d.gone||[])]);
+ (d.notes||[]).forEach(n=>{const o=m.get(n.id);if(!o||(n.t||0)>(o.t||0))m.set(n.id,n)});
+ db={papers:{...d.papers,...db.papers},notes:[...m.values()].filter(n=>!gone.has(n.id)).sort((a,b)=>(b.made||0)-(a.made||0)),gone:[...gone]};
 }
+const read=k=>{try{return JSON.parse(ls[k])||{}}catch(e){return{}}};
+merge(read(KEY));
+/* bring over notes from the earlier version, once */
+if(!ls.moved){Object.keys(ls).filter(k=>k.startsWith('margin-v1')).forEach(k=>merge(read(k)));ls.moved=1}
+let timer;
+function save(){try{ls[KEY]=JSON.stringify(db)}catch(e){say('Storage full')}clearTimeout(timer);timer=setTimeout(sync,3000)}
+$('who').onclick=()=>{const n=(prompt('Username:',user)||'').trim();if(n&&n!==user){ls.mname=n;location.reload()}};
+const dark=()=>ls.dark=document.body.classList.toggle('dark')?1:'';
+if(ls.dark)document.body.classList.add('dark');
+
+/* Reader */
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let pdf,cur,scale=1.3,obs,seq=0,view='read',pending;
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('margin',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const store=async(m,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('f',m),r=f(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=no})};
+function show(v){
+ view=v;$('notes').hidden=v!=='notes';$('view').hidden=v!=='read'||!pdf;$('home').hidden=v!=='read'||!!pdf;$('side').hidden=v!=='read'||!pdf;
+ if(innerWidth<=800)$('side').hidden=true;
+ $('tRead').className=v==='read'?'on':'';$('tNotes').className=v==='notes'?'on':'';$('pop').hidden=true;render();
+}
+async function open(buf,name){
+ const my=++seq;say('Opening…');
+ try{
+  const doc=await pdfjsLib.getDocument({data:buf.slice(0),isEvalSupported:false}).promise;
+  const first=(await doc.getPage(1)).getViewport({scale:1});
+  if(my!==seq)return;
+  pdf=doc;cur='P-'+doc.fingerprints[0].slice(0,8);
+  if(!db.papers[cur]){
+   const info=(await doc.getMetadata()).info||{},text=(await(await doc.getPage(1)).getTextContent()).items.map(i=>i.str).join(' ');
+   db.papers[cur]={title:info.Title||(name||'Untitled paper').replace(/\.pdf$/i,''),authors:info.Author||'',doi:(text.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]+$/,'')};
+   crossref(cur);
+  }
+  store('readwrite',s=>s.put(buf,cur)).catch(()=>{});
+  save();library();show('read');
+  const v=$('view');v.innerHTML='';obs?.disconnect();
+  scale=innerWidth<=800?(v.clientWidth-12)/first.width:Math.min(1.5,(v.clientWidth-40)/first.width);
+  obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?draw(e.target):clear(e.target)),{root:v,rootMargin:'900px'});
+  for(let n=1;n<=doc.numPages;n++){const d=document.createElement('div');d.className='page';d.dataset.n=n;d.w=first.width;d.h=first.height;size(d);v.append(d);obs.observe(d)}
+  const last=db.papers[cur].last;if(last>1)v.children[last-1]?.scrollIntoView();else v.scrollTop=0;
+  say('');
+ }catch(e){say('Could not open this PDF')}
+}
+function size(d){d.style.cssText=`width:${d.w*scale}px;height:${d.h*scale}px;--scale-factor:${scale}`}
+function clear(d){d.gen=(d.gen||0)+1;d.task?.cancel();d.task=null;d.on=0;d.innerHTML=''}
+async function draw(d){
+ if(d.on)return;d.on=1;const g=d.gen=(d.gen||0)+1;
+ const p=await pdf.getPage(+d.dataset.n),text=await p.getTextContent();if(g!==d.gen)return;
+ const b=p.getViewport({scale:1});d.w=b.width;d.h=b.height;size(d);
+ const vp=p.getViewport({scale}),r=Math.min(devicePixelRatio,2,Math.sqrt(12e6/vp.width/vp.height));
+ const c=document.createElement('canvas'),t=document.createElement('div');t.className='textLayer';c.width=vp.width*r;c.height=vp.height*r;
+ d.replaceChildren(c,t);
+ d.task=p.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[r,0,0,r,0,0]});d.task.promise.catch(()=>{});
+ pdfjsLib.renderTextLayer({textContentSource:text,container:t,viewport:vp});marks(d);
+}
+function marks(d){
+ d.querySelectorAll('.u').forEach(u=>u.remove());
+ db.notes.filter(n=>n.paper===cur).forEach(n=>(n.rects||[]).filter(r=>r[0]==d.dataset.n).forEach(r=>{
+  const u=document.createElement('div'),c=n.color||COL[0],s=n.style||'Both';u.className='u';
+  u.style.cssText=`left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%`;
+  if(s!=='Underline')u.style.background=c+Math.round((n.op||35)*2.55).toString(16).padStart(2,'0');
+  if(s!=='Highlight')u.style.borderBottom='2px solid '+c;
+  d.append(u)}));
+}
+const redraw=()=>all('.page').forEach(d=>d.on&&marks(d));
+function zoom(s){
+ if(!pdf||view!=='read')return;const v=$('view'),at=v.scrollTop/v.scrollHeight;scale=Math.max(.3,Math.min(4,s));
+ all('.page').forEach(d=>{obs.unobserve(d);clear(d);size(d)});v.scrollTop=at*v.scrollHeight;all('.page').forEach(d=>obs.observe(d));
+}
+const fit=()=>{const p=$('view').children[0];p&&zoom(($('view').clientWidth-24)/p.w)};
+let pinch=0,ratio=1;const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+$('view').addEventListener('touchstart',e=>{if(e.touches.length==2){pinch=gap(e.touches);ratio=1}},{passive:true});
+$('view').addEventListener('touchmove',e=>{if(pinch&&e.touches.length==2)ratio=gap(e.touches)/pinch},{passive:true});
+$('view').addEventListener('touchend',()=>{if(pinch&&Math.abs(ratio-1)>.08)zoom(scale*ratio);pinch=0});
+let st;$('view').addEventListener('scroll',()=>{$('pop').hidden=true;clearTimeout(st);st=setTimeout(()=>{
+ const top=$('view').getBoundingClientRect().top,d=[...all('.page')].find(p=>p.getBoundingClientRect().bottom>top+80);
+ if(d&&db.papers[cur]){db.papers[cur].last=+d.dataset.n;save()}},400)},{passive:true});
+
+/* Select, then tap a colour */
+$('pop').innerHTML=COL.map(c=>`<b data-c="${c}" style="background:${c}"></b>`).join('');
+let sel;document.addEventListener('selectionchange',()=>{clearTimeout(sel);sel=setTimeout(()=>{
+ const s=getSelection(),text=String(s).replace(/\s+/g,' ').trim();
+ if(!text||!s.anchorNode?.parentElement?.closest('.textLayer')){$('pop').hidden=true;return}
+ const seen=new Set(),rects=[],list=[...s.getRangeAt(0).getClientRects()];
+ for(const r of list)for(const d of all('.page')){const b=d.getBoundingClientRect(),y=r.top+r.height/2;
+  if(y>b.top&&y<b.bottom&&r.width>1&&r.height<b.height/10){const x=[+d.dataset.n,(r.left-b.left)/b.width,(r.top-b.top)/b.height,r.width/b.width,r.height/b.height],k=x.map(v=>v.toFixed(3)).join();if(!seen.has(k)){seen.add(k);rects.push(x)}}}
+ if(!rects.length)return;pending={text,rects,page:rects[0][0]};
+ const l=list[list.length-1],p=$('pop');p.hidden=false;
+ p.style.left=Math.max(8,Math.min(l.left,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.min(l.bottom+8,innerHeight-60)+'px';
+},250)});
+$('pop').onpointerdown=e=>e.preventDefault();
+$('pop').onclick=e=>{const c=e.target.dataset.c;if(!c||!pending)return;
+ db.notes.unshift({id:'Q-'+Date.now().toString(36),paper:cur,note:'',tags:'',color:c,style:$('style').value,op:+$('op').value,made:Date.now(),t:Date.now(),...pending});
+ pending=null;getSelection().removeAllRanges();$('pop').hidden=true;save();redraw();render();say('Saved to Notes');
+};
+
+/* Notes: side panel and full page */
+function cite(p={},page){
+ const a=p.authors||'Unknown author',y=p.year||'n.d.',d=p.doi?' https://doi.org/'+p.doi:'',s=$('cs').value;
+ if(s==='BibTeX')return`@article{${a.split(/[,; ]/)[0]}${p.year||''}, author={${a.replace(/;\s*/g,' and ')}}, title={${p.title}}, journal={${p.journal||''}}, year={${p.year||''}}, doi={${p.doi||''}}}`;
+ if(s==='IEEE')return`${a}, “${p.title},” ${p.journal||''}, ${y}${page?', p. '+page:''}.${d}`;
+ return`${a} (${y}). ${p.title}. ${p.journal||''}.${d}${page?' (p. '+page+')':''}`;
+}
+const card=(n,full)=>`<div class="note" data-id="${esc(n.id)}" style="border-color:${esc(n.color||COL[0])}"><q>${esc(n.text)}</q><small>Page ${esc(n.page||'?')}, ${esc(n.id)}</small>
+<textarea rows="2" data-k="note" placeholder="Why did I save this?">${esc(n.note)}</textarea>
+${full?`<input data-k="tags" placeholder="Tags" value="${esc(n.tags)}"><p><small>${esc(cite(db.papers[n.paper],n.page))}</small></p><label class="mute">Remind me <input type="datetime-local" data-k="remind" value="${esc(n.remind)}"></label>`:''}
+<div class="row" style="margin-top:8px"><button data-a="go">Show</button><button data-a="copy">Copy</button><button data-a="del">Delete</button></div></div>`;
+const picked=()=>{const q=$('q').value.toLowerCase();return db.notes.filter(n=>($('scope').value==='all'||n.paper===cur)&&(!q||JSON.stringify([n,db.papers[n.paper]]).toLowerCase().includes(q)))};
+const groups=l=>[...new Set(l.map(n=>n.paper))].map(i=>[db.papers[i]||{title:'Paper'},l.filter(n=>n.paper===i).sort((a,b)=>a.page-b.page)]);
+function render(){
+ if(view==='notes')$('list').innerHTML=groups(picked()).map(([p,l])=>`<h3>${esc(p.title)}</h3>`+l.map(n=>card(n,1)).join('')).join('')||'<p class="mute">No notes yet. Select a line in a paper and tap a colour.</p>';
+ else $('side').innerHTML=db.notes.filter(n=>n.paper===cur).map(n=>card(n)).join('')||'<p class="mute">Select a line and tap a colour. It appears here.</p>';
+}
+$('q').oninput=$('scope').onchange=$('cs').onchange=render;
+const find=el=>db.notes.find(n=>n.id===el.closest('.note')?.dataset.id);
+document.addEventListener('input',e=>{const k=e.target.dataset.k,n=k&&find(e.target);if(n){n[k]=e.target.value;n.t=Date.now();save()}});
+document.addEventListener('click',async e=>{
+ const a=e.target.dataset.a,n=a&&find(e.target);if(!n)return;
+ if(a==='copy'){navigator.clipboard.writeText(`“${n.text}”\n${cite(db.papers[n.paper],n.page)}`);say('Copied')}
+ if(a==='del'&&confirm('Delete this note?')){db.gone.push(n.id);db.notes=db.notes.filter(x=>x!==n);save();redraw();render()}
+ if(a==='go'){
+  if(n.paper!==cur){const b=await store('readonly',s=>s.get(n.paper));if(!b)return say('Open that PDF first');await open(b)}
+  show('read');setTimeout(()=>$('view').children[n.page-1]?.scrollIntoView(),100)}
+});
+setInterval(()=>db.notes.forEach(n=>{if(n.remind&&n.done!==n.remind&&new Date(n.remind)<=new Date()){n.done=n.remind;n.t=Date.now();save();alert('Reminder: '+n.text.slice(0,200)+'\n'+n.note)}}),20000);
+
+/* Reports */
+function report(type){
+ const l=picked();if(!l.length)return say('No notes to export');
+ const html=`<div style="font-family:Georgia,serif;line-height:1.5"><h1 style="color:#0b6e69">Reading notes</h1><p>${esc(user)}, ${new Date().toLocaleDateString()}, ${l.length} notes</p>`+groups(l).map(([p,g])=>`<h2>${esc(p.title)}</h2><p><i>${esc(cite(p))}</i></p>`+g.map((n,i)=>`<div style="border-left:5px solid ${esc(n.color||COL[0])};padding-left:12px;margin:14px 0;break-inside:avoid"><p><b>${i+1}.</b> “${esc(n.text)}” (p. ${esc(n.page)})</p><p><b>Why:</b> ${esc(n.note)||'-'}</p>${n.tags?`<p><b>Tags:</b> ${esc(n.tags)}</p>`:''}</div>`).join('')).join('')+'<p style="text-align:center;color:#617084">Margin, developed by Anindo</p></div>';
+ if(type==='pdf'){$('print').innerHTML=html;return print()}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset="utf-8"></head><body>'+html+'</body></html>'],{type:'application/msword'}));a.download='reading-notes.doc';a.click();
+}
+function excel(){
+ const ws=XLSX.utils.json_to_sheet(picked().map(n=>({Paper:db.papers[n.paper]?.title,Page:n.page,Quote:n.text.slice(0,32000),Why:n.note,Tags:n.tags,Citation:cite(db.papers[n.paper],n.page)})));
+ ws['!cols']=[40,6,70,40,18,60].map(wch=>({wch}));const b=XLSX.utils.book_new();XLSX.utils.book_append_sheet(b,ws,'Notes');XLSX.writeFile(b,'notes.xlsx');
+}
+
+/* Files and library */
+function library(){$('lib').innerHTML='<option value="">My papers</option>'+Object.entries(db.papers).map(([i,p])=>`<option value="${esc(i)}">${esc(p.title.slice(0,40))}</option>`).join('');$('lib').value=cur||''}
+$('lib').onchange=async e=>{const b=e.target.value&&await store('readonly',s=>s.get(e.target.value));if(b)open(b);else say('Open this PDF from your device or Drive')};
+async function add(f){if(!f)return;const b=await f.arrayBuffer();await open(b,f.name);if(token)try{if(!(await files()).some(x=>x.name===f.name)){await upload(f.name,f,'application/pdf');await files()}}catch(e){say('Drive upload failed')}}
+$('file').onchange=e=>{add(e.target.files[0]);e.target.value=''};
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files[0])};
+async function crossref(id){
+ const p=db.papers[id];if(!p.doi)return;
+ try{const m=(await(await fetch('https://api.crossref.org/works/'+encodeURIComponent(p.doi))).json()).message;
+  Object.assign(p,{title:m.title[0],journal:m['container-title']?.[0]||'',year:m.issued['date-parts'][0][0],authors:(m.author||[]).map(a=>`${a.family}, ${(a.given||'').split(/[ -]/).map(x=>x?x[0]+'.':'').join(' ')}`).join('; ')});
+  save();library();render()}catch(e){}
+}
+
+/* Google Drive */
+let token='',folder,busy;const API='https://www.googleapis.com/drive/v3/files';
+async function api(u,o={}){const r=await fetch(u,{...o,headers:{...o.headers,Authorization:'Bearer '+token}});if(r.status===401){token='';say('Press Connect Drive again')}if(!r.ok)throw r.status;return r}
+const query=async q=>(await(await api(`${API}?pageSize=1000&fields=files(id,name)&q=${encodeURIComponent(q+' and trashed=false')}`)).json()).files;
+async function upload(name,data,type,id){
+ const body=new Blob([`--mm\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(id?{name}:{name,parents:[folder]})}\r\n--mm\r\nContent-Type: ${type}\r\n\r\n`,data,'\r\n--mm--']);
+ await api(`https://www.googleapis.com/upload/drive/v3/files${id?'/'+id:''}?uploadType=multipart`,{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary=mm'},body});
+}
+async function files(){const l=await query(`'${folder}' in parents and mimeType='application/pdf'`);$('drive').hidden=false;$('drive').innerHTML=`<option value="">Drive PDFs (${l.length})</option>`+l.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');return l}
 function connect(){
- if(!setup())return;
- if(!window.google)return say('Google is still loading. Try again.');
- google.accounts.oauth2.initTokenClient({client_id:ls.client,scope:'https://www.googleapis.com/auth/drive',callback:async r=>{
-  if(!r.access_token)return say('Drive not connected.');
-  token=r.access_token;try{await files();await sync();say('Drive connected')}catch(e){say('Drive error: check the folder link')}
- }}).requestAccessToken();
-}
-async function api(url,o={}){
- const r=await fetch(url,{...o,headers:{...o.headers,Authorization:'Bearer '+token}});
- if(r.status===401){token='';say('Session ended. Press Connect Drive.')}
- if(!r.ok)throw new Error(r.status);
- return r;
-}
-const find=async q=>(await (await api(`${API}?pageSize=1000&orderBy=name&fields=files(id,name)&q=${encodeURIComponent(`'${ls.folder}' in parents and trashed=false and ${q}`)}`)).json()).files;
-async function upload(name,data,type,as,id){
- const meta={name,...(id?{}:{parents:[ls.folder]}),...(as?{mimeType:as}:{})};
- const body=new Blob([`--mm\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(meta)}\r\n--mm\r\nContent-Type: ${type}\r\n\r\n`,data,'\r\n--mm--']);
- return (await api(`https://www.googleapis.com/upload/drive/v3/files${id?'/'+id:''}?uploadType=multipart`,{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary=mm'},body})).json();
-}
-async function files(){
- const l=await find("mimeType='application/pdf'");
- $('drive').innerHTML=`<option value="">Drive PDFs (${l.length})</option>`+l.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
-}
-$('drive').onchange=async e=>{
- if(!e.target.value)return;
- const name=e.target.selectedOptions[0].text;say('Opening…');
- try{await openData(await (await api(`${API}/${e.target.value}?alt=media`)).arrayBuffer());
-  if(db.papers[cur].title==='Untitled paper'){db.papers[cur].title=name.replace(/\.pdf$/i,'');persist();refresh()}say('')}
- catch(x){say('Could not open the file')}
-};
-
-/* Notes sync, so phone and PC match */
-async function sync(){
- if(!token||busy)return;busy=true;
- try{
-  const f=(await find("name='margin-data.json'"))[0];
-  const far=f?await (await api(`${API}/${f.id}?alt=media`)).json():{papers:{},notes:[]};
-  const have=new Set(db.notes.map(n=>n.id));
-  const gone=new Set([...(db.gone||[]),...(far.gone||[]),...JSON.parse(ls.seen||'[]').filter(i=>!have.has(i))]);
-  const all=new Map(far.notes.map(n=>[n.id,n]));
-  db.notes.forEach(n=>{const o=all.get(n.id);if(!o||(n.t||0)>=(o.t||0))all.set(n.id,n)});
-  db.notes=[...all.values()].filter(n=>!gone.has(n.id)).sort((a,b)=>(b.made||0)-(a.made||0));
-  for(const k in far.papers)db.papers[k]={...far.papers[k],...db.papers[k]};
-  db.gone=[...gone];persist();
-  const text=JSON.stringify(db);
-  await upload('margin-data.json',text,'application/json',null,f?.id);
-  last=text;ls.seen=JSON.stringify(JSON.parse(text).notes.map(n=>n.id));
-  if(!$('list').contains(document.activeElement))list();
-  say('Synced');
- }catch(e){say('Sync failed, notes are safe here')}
- busy=false;
-}
-setInterval(()=>{if(JSON.stringify(db)!==last)sync()},20000);
-document.addEventListener('visibilitychange',()=>sync());
-$('list').addEventListener('input',e=>{const n=db.notes.find(x=>x.id===e.target.closest('.note').id);n.t=Date.now();persist()});
-
-/* Link or DOI to PDF */
-const isPDF=b=>new TextDecoder().decode(b.slice(0,5))==='%PDF-';
-const tryPDF=async u=>{try{const b=await (await fetch(u)).arrayBuffer();return isPDF(b)?b:null}catch(e){return null}};
-async function linkToPDF(){
- if(!token)return say('Connect Drive first.');
- let u=(prompt('Paper link or DOI:')||'').trim();if(!u)return;
- const doi=(decodeURIComponent(u).match(/10\.\d{4,9}\/[^\s?#]+/)||[])[0];
- if(u.startsWith('10.'))u='https://doi.org/'+u;
- say('Looking for the PDF…');
- try{
-  let buf=await tryPDF(u),name='';
-  if(!buf&&doi){
-   ls.email=ls.email||prompt('Your email (needed by Unpaywall, the free open access finder):')||'';
-   try{const j=await (await fetch(`https://api.unpaywall.org/v2/${doi}?email=${encodeURIComponent(ls.email)}`)).json();
-    name=j.title||'';if(j.best_oa_location?.url_for_pdf)buf=await tryPDF(j.best_oa_location.url_for_pdf)}catch(e){}
-  }
-  if(!buf){
-   say('Making a readable copy…');
-   const r=await fetch('https://r.jina.ai/'+u);if(!r.ok)throw 0;
-   const md=await r.text();
-   name=name||(md.match(/^Title: (.+)/m)||[])[1]||'';
-   const html=md.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').split(/\n{2,}/).map(p=>{const h=p.match(/^(#{1,3}) (.*)/);return h?`<h${h[1].length}>${esc(h[2])}</h${h[1].length}>`:`<p>${esc(p)}</p>`}).join('');
-   const doc=await upload('temp',`<meta charset="utf-8"><p>Readable copy of ${esc(u)}. May be incomplete.</p>${html}`,'text/html','application/vnd.google-apps.document');
-   buf=await (await api(`${API}/${doc.id}/export?mimeType=application/pdf`)).arrayBuffer();
-   await api(`${API}/${doc.id}`,{method:'DELETE'});
-   name='(readable) '+name;
-  }
-  await upload((name||doi||'paper').replace(/[\\/:*?"<>|]/g,' ').slice(0,90)+'.pdf',buf,'application/pdf');
-  await files();await openData(buf);
-  if(doi){db.papers[cur].doi=doi;persist();refresh();crossref()}
-  say('Saved to your Drive folder');
- }catch(e){say('Could not read this link. Download the PDF and add it to the folder.')}
-}
-async function saveCurrent(){
- if(!token||!pdf)return say('Connect Drive and open a PDF first.');
- const name=db.papers[cur].title.replace(/[\\/:*?"<>|]/g,' ').slice(0,90)+'.pdf';
- try{if((await find(`name='${name.replace(/'/g,"\\'")}'`)).length)return say('Already in the folder');
-  await upload(name,await pdf.getData(),'application/pdf');await files();say('Saved to Drive')}catch(e){say('Upload failed')}
-}
-
-/* Colours, resume reading, review table */
-const addBase=add,marksBase=marks,openBase=openData;
-add=n=>addBase({color:$('color').value,made:Date.now(),t:Date.now(),...n});
-marks=d=>{marksBase(d);const c=db.notes.filter(n=>n.paper===cur).flatMap(n=>(n.rects||[]).filter(r=>r[0]==d.dataset.n).map(()=>n.color||'#f2b705'));
- d.querySelectorAll('.u').forEach((u,i)=>{u.style.borderColor=c[i];u.style.background=c[i]+'22'})};
-openData=async b=>{await openBase(b);const n=db.papers[cur]?.last;if(n>1)setTimeout(()=>go(n),500)};
-$('view').addEventListener('scroll',()=>{const top=$('view').getBoundingClientRect().top;
- const d=[...document.querySelectorAll('.page')].find(p=>p.getBoundingClientRect().bottom>top+80);
- if(d&&db.papers[cur]&&db.papers[cur].last!==+d.dataset.n){db.papers[cur].last=+d.dataset.n;$('pg').value=d.dataset.n;persist()}},{passive:true});
-function csv(){
- const q=v=>'"'+String(v||'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
- dl('literature-review.csv','\ufeff'+[['ID','Title','Authors','Year','Page','Quote','Why','Tags'],...db.notes.map(n=>{const p=db.papers[n.paper]||{};return[n.id,p.title,p.authors,p.year,n.page,n.text,n.note,n.tags]})].map(r=>r.map(q).join(',')).join('\n'));
-}
-</script>
-<dialog id="dlg">
-<h3>Connect Google Drive (one time)</h3>
-<ol>
-<li>In Google Cloud Console, enable Google Drive API.</li>
-<li>Set the consent screen to External, Testing, and add your Gmail as a test user.</li>
-<li>Create an OAuth client ID (Web application) with this JavaScript origin: <b id="org"></b></li>
-</ol>
-<label>Client ID<input id="cid" placeholder="...apps.googleusercontent.com"></label>
-<label>Drive folder link<input id="fl" placeholder="https://drive.google.com/drive/folders/..."></label>
-<div class="row"><button class="main" id="ok">Save and connect</button><button onclick="dlg.close()">Close</button></div>
-</dialog>
-<script>
-setup=force=>{
- if(!force&&ls.client&&ls.folder)return true;
- $('org').textContent=location.protocol==='file:'?'(upload to GitHub Pages first)':location.origin;
- $('cid').value=ls.client||'';$('fl').value=ls.folder||'';$('dlg').showModal();return false;
-};
-$('ok').onclick=()=>{
- const c=$('cid').value.trim(),f=$('fl').value.trim(),id=(f.match(/folders\/([\w-]+)/)||[0,f])[1];
- if(!c.endsWith('.apps.googleusercontent.com')||!/^[\w-]{10,}$/.test(id))return alert('Check the Client ID and the folder link.');
- if(id!==ls.folder)ls.removeItem('seen');
- ls.client=c;ls.folder=id;$('dlg').close();connect();
-};
-async function openPaper(id){
- let b=await store('readonly',s=>s.get(id));
- const d=db.papers[id]?.drive;
- if(!b&&d&&token)try{b=await (await api(`${API}/${d}?alt=media`)).arrayBuffer()}catch(e){}
- if(b)return openData(b);
- obs&&obs.disconnect();pages.run++;cur=id||null;pdf=null;refresh();empty();
- if(id)say('PDF is not on this device. Connect Drive and choose it in Drive PDFs.');
-}
-$('lib').onchange=e=>openPaper(e.target.value);
-const driveBase=$('drive').onchange,listBase=$('list').onclick;
-$('drive').onchange=async e=>{const id=e.target.value,old=pdf;await driveBase(e);if(id&&pdf!==old){db.papers[cur].drive=id;persist()}};
-$('list').onclick=async e=>{
- if(e.target.dataset.a!=='go')return listBase(e);
- const n=db.notes.find(x=>x.id===e.target.closest('.note').id);
- if(n.paper!==cur||!pdf)await openPaper(n.paper);
- if(pdf)setTimeout(()=>go(n.page),700);
-};
-header.insertAdjacentHTML('beforeend','<input id="find" type="search" placeholder="Find in paper, Enter">');
-$('find').onkeydown=async e=>{
- const w=e.target.value.toLowerCase(),doc=pdf;if(e.key!=='Enter'||!w||!doc)return;
- const from=+$('pg').value||0;say('Searching…');
- for(let i=1;i<=doc.numPages;i++){
-  const n=(from+i-1)%doc.numPages+1;
-  const t=(await (await doc.getPage(n)).getTextContent()).items.map(x=>x.str).join(' ').toLowerCase();
-  if(t.includes(w)){$('pg').value=n;go(n);return say('Found on page '+n)}
- }
- say('Not found');
-};
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js"></script>
-<style>
-#login{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
-#login div{width:100%;max-width:340px}
-#login input,#login button{width:100%;margin:5px 0;padding:11px}
-#login h1{font:600 30px Literata,serif;margin:0 0 6px}
-</style>
-<div id="login"><div>
-<h1>Margin</h1><p class="hint">Your papers and notes, in your own Drive.</p>
-<input id="un" placeholder="Username" autocomplete="username" autocapitalize="none">
-<input id="pw" type="password" placeholder="Password (6 or more characters)" autocomplete="current-password">
-<button class="main" id="in">Log in</button>
-<button id="new">Create account</button>
-<p id="msg" role="alert"></p>
-</div></div>
-<script>
-(()=>{
- const msg=t=>$('msg').textContent=t;
- if(!window.firebase||!window.CONFIG||CONFIG.firebase.apiKey.startsWith('PASTE'))return msg('Setup needed: fill in config.js and upload it next to index.html.');
- firebase.initializeApp(CONFIG.firebase);
- const auth=firebase.auth(),users=firebase.firestore().collection('users');
- ls.client=CONFIG.driveClientId;
- const enter=async make=>{
-  const u=$('un').value.trim().toLowerCase(),p=$('pw').value;
-  if(!/^[a-z0-9_.]{3,20}$/.test(u))return msg('Username: 3 to 20 letters, numbers, dot or underscore.');
-  if(p.length<6)return msg('Password needs at least 6 characters.');
-  msg('Please wait…');
-  try{await auth[make?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'](u+'@margin-users.example.com',p)}
-  catch(e){msg(e.code==='auth/email-already-in-use'?'That username is taken.':e.code==='auth/network-request-failed'?'No internet connection.':make?'Could not create the account.':'Wrong username or password.')}
- };
- $('in').onclick=()=>enter(false);$('new').onclick=()=>enter(true);
- $('pw').onkeydown=e=>{if(e.key==='Enter')enter(false)};
- auth.onAuthStateChanged(async user=>{
-  if(!user)return;
-  if(ls.uid!==user.uid){
-   const key='margin-v1-'+user.uid;
-   const g=ls['margin-v1-guest']||ls['margin-v1'];if(g&&!ls[key]&&confirm('Copy the guest notes on this device into your account?'))ls[key]=g;
-   ls.uid=user.uid;ls.removeItem('seen');ls.removeItem('folder');
-   return location.reload();
-  }
-  try{const f=(await users.doc(user.uid).get()).data()?.folder;if(f)ls.folder=f}
-  catch(e){say('Could not load your profile. Check the Firestore rules.')}
-  $('login').style.display='none';
-  say('Hello '+user.email.split('@')[0]+'. Press Connect Drive.');
- });
- header.insertAdjacentHTML('afterbegin','<button id="out">Log out</button>');
- $('out').onclick=async()=>{await sync();await auth.signOut();ls.removeItem('uid');ls.removeItem('folder');ls.removeItem('seen');location.reload()};
- const dlg=$('dlg');
- dlg.querySelector('h3').textContent='Choose your Drive folder';
- dlg.querySelector('ol').innerHTML='<li>Make a folder in Google Drive.</li><li>Open it, copy the link, and paste it below.</li>';
- $('cid').parentElement.hidden=true;
- setup=force=>{
-  if(!force&&ls.folder)return true;
-  $('fl').value=ls.folder||'';dlg.showModal();return false;
- };
- $('ok').onclick=()=>{
-  const f=$('fl').value.trim(),id=(f.match(/folders\/([\w-]+)/)||[0,f])[1];
-  if(!/^[\w-]{10,}$/.test(id))return alert('That does not look like a folder link.');
-  if(id!==ls.folder)ls.removeItem('seen');
-  ls.folder=id;dlg.close();connect();
-  users.doc(auth.currentUser.uid).set({folder:id}).catch(()=>say('Folder saved on this device only.'));
- };
-})();
-</script>
-<style>
-header>*{flex:none}
-#more{position:relative}#more summary{cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:6px}
-#menu{position:fixed;right:8px;top:54px;z-index:9;display:flex;flex-direction:column;gap:5px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;max-height:70dvh;overflow:auto}
-#save{white-space:nowrap;background:var(--card);padding:8px;border-radius:30px}
-#save span{display:inline-block;width:27px;height:27px;border-radius:50%;margin:0 3px}
-#view{touch-action:pan-x pan-y}
-body.night .page canvas{filter:invert(.9) hue-rotate(180deg)}
-#bar{height:3px;background:var(--acc);width:0}
-.u{mix-blend-mode:multiply}body.night .u{mix-blend-mode:screen}
-</style>
-<script>
-const COL={'#f2b705':'Key idea','#2e9e5b':'Method','#d6455d':'Gap','#3b7ddd':'Result','#8e5bd1':'Theory','#ef7d22':'Data','#e655a6':'Question','#12a5a5':'Definition','#8a6d4b':'Cite later','#6b7785':'Other'};
-const STY=['Highlight','Underline','Both','Strike','Wavy'];
-const opts=v=>STY.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
-$('color').outerHTML='<input type="color" id="color" value="#f2b705" title="Pen colour">';
-$('color').insertAdjacentHTML('afterend',`<select id="pen" aria-label="Pen style">${opts(ls.pen||'Both')}</select><input id="op" type="range" min="10" max="90" value="${ls.op||30}" title="Opacity" style="width:90px">`);
-$('pen').onchange=e=>ls.pen=e.target.value;$('op').oninput=e=>ls.op=e.target.value;
-$('save').innerHTML=Object.entries(COL).slice(0,7).map(([c,n])=>`<span data-c="${c}" title="${n}" style="background:${c}"></span>`).join('')+'<span data-c="" title="Pen colour">✓</span>';
-$('save').onclick=e=>{if(!pending)return;const c=e.target.dataset.c;if(c)$('color').value=c;add(pending);getSelection().removeAllRanges();document.querySelectorAll('.page').forEach(marks)};
-const addPrev=add;add=n=>addPrev({style:$('pen').value,op:+$('op').value,...n});
-
-marks=d=>{
- d.querySelectorAll('.u').forEach(x=>x.remove());
- db.notes.filter(n=>n.paper===cur).forEach(n=>{const done=new Set();(n.rects||[]).forEach(r=>{
-  const k=r.map(v=>v.toFixed(3)).join();if(r[0]!=d.dataset.n||done.has(k))return;done.add(k);
-  const c=n.color||'#f2b705',st=n.style||'Both',fill=c+Math.round((n.op||30)*2.55).toString(16).padStart(2,'0');
-  const u=document.createElement('div');u.className='u';
-  u.style.cssText=`left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%;border:0`;
-  if(st==='Highlight'||st==='Both')u.style.background=fill;
-  if(st==='Underline'||st==='Both')u.style.borderBottom='2px solid '+c;
-  if(st==='Strike')u.style.background=`linear-gradient(transparent 45%,${c} 45% 58%,transparent 58%)`;
-  if(st==='Wavy'){u.style.textDecoration=`underline wavy ${c}`;u.style.color='transparent';u.style.whiteSpace='pre';u.style.overflow='hidden';u.textContent=' '.repeat(300);u.style.lineHeight=r[4]*d.clientHeight*.8+'px'}
-  d.append(u);
- })});
-};
-const redraw=()=>document.querySelectorAll('.page').forEach(d=>d.on&&marks(d));
-
-/* Note cards: colour, style, opacity, reminder */
-const gcal=n=>{const f=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,''),a=new Date(n.remind);return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Margin: '+n.text.slice(0,80))+'&dates='+f(a)+'/'+f(new Date(+a+18e5))+'&details='+encodeURIComponent(n.note+'\n'+location.origin+location.pathname)};
-const listPrev=list;
-list=()=>{listPrev();document.querySelectorAll('#list .note').forEach(el=>{
- const n=db.notes.find(x=>x.id===el.id);el.style.borderColor=n.color||'#f2b705';
- el.insertAdjacentHTML('beforeend',`<div class="row"><input type="color" data-k="color" value="${esc(n.color||'#f2b705')}" aria-label="Colour"><select data-k="style" aria-label="Style">${opts(n.style||'Both')}</select><input type="range" data-k="op" min="10" max="90" value="${+n.op||30}" aria-label="Opacity" style="width:90px;margin:0"></div><label class="hint">Remind me<input type="datetime-local" data-k="remind" value="${esc(n.remind)}"></label>${n.remind?`<a target="_blank" rel="noopener" href="${gcal(n)}">Add to Google Calendar</a>`:''}`);
-})};
-$('q').oninput=$('style').onchange=list;
-$('list').addEventListener('input',redraw);
-$('list').addEventListener('change',e=>{if(e.target.dataset.k==='remind'){window.Notification?.requestPermission();e.target.blur();list()}});
-function due(){
- if($('login')&&$('login').style.display!=='none')return;
- db.notes.filter(n=>n.remind&&n.done!==n.remind&&new Date(n.remind)<=new Date()).forEach(n=>{
-  n.done=n.remind;n.t=Date.now();persist();
-  try{new Notification('Margin reminder',{body:n.text.slice(0,100)})}catch(e){}
-  alert('Reminder\n\n'+n.text.slice(0,200)+(n.note?'\n\n'+n.note:''));
- });
-}
-setInterval(due,20000);
-
-/* App-like reader controls */
-header.insertAdjacentHTML('afterend','<div id="bar"></div>');
-$('view').addEventListener('scroll',()=>{const v=$('view');$('bar').style.width=100*v.scrollTop/(v.scrollHeight-v.clientHeight||1)+'%'},{passive:true});
-const fit=()=>{const p=document.querySelector('.page');if(p)zoom(($('view').clientWidth-24)/p.offsetWidth)};
-const night=()=>document.body.classList.toggle('night');
-const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-const readLater=()=>{if(!cur)return say('Open a paper first.');add({text:'Read: '+db.papers[cur].title});document.body.classList.add('notes')};
-let pinch=0,ratio=1;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-$('view').addEventListener('touchstart',e=>{if(e.touches.length===2){pinch=dist(e.touches);ratio=1}},{passive:true});
-$('view').addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2)ratio=dist(e.touches)/pinch},{passive:true});
-$('view').addEventListener('touchend',()=>{if(pinch&&Math.abs(ratio-1)>.08)zoom(ratio);pinch=0});
-document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select'))return;
- if(e.key==='+'||e.key==='=')zoom(1.15);else if(e.key==='-')zoom(.87);else if(e.key==='0')fit();else if(e.key==='n')night();
- else if(e.key==='h'&&pending&&getSelection().toString())$('save').click();
- else if(e.key==='/'){e.preventDefault();$('find').focus()}
-});
-$('view').addEventListener('click',e=>{
- const d=e.target.closest('.page');if(!d||String(getSelection()))return;
- const b=d.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
- const n=db.notes.find(n=>n.paper===cur&&n.rects?.some(r=>r[0]==d.dataset.n&&x>=r[1]&&x<=r[1]+r[3]&&y>=r[2]&&y<=r[2]+r[4]));
- if(n){document.body.classList.add('notes');$('q').value='';list();$(n.id)?.scrollIntoView()}
-});
-
-/* Tidy toolbar: less used actions go under More */
-header.insertAdjacentHTML('beforeend','<details id="more"><summary>More</summary><div id="menu"><button onclick="fit()">Fit width</button><button onclick="night()">Night pages</button><button onclick="full()">Full screen</button><button onclick="readLater()">Remind me to read this</button></div></details>');
-[...header.children].filter(x=>/openURL|linkToPDF|saveCurrent|csv\(|setup\(|theme\(/.test(x.getAttribute('onclick')||'')||x.id==='out').forEach(x=>$('menu').append(x));
-$('menu').onclick=()=>$('more').open=false;
-list();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<style>
-#report{display:none}
-@media print{
-body{display:block;height:auto;background:#fff;color:#000}
-body>*:not(#report){display:none!important}
-body>#report{display:block!important;font:11pt/1.5 Literata,serif}
-#report article{break-inside:avoid;border-left:4px solid;padding:0 10px;margin:14px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#report p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-}
-</style>
-<div id="report"></div>
-<dialog id="exp">
-<h3>Export notes</h3>
-<select id="scope"><option value="cur">This paper</option><option value="all">All papers</option></select>
-<p class="row"><button class="main" onclick="toPDF()">PDF report</button><button class="main" onclick="toExcel()">Excel file</button><button onclick="exp.close()">Close</button></p>
-<p class="hint">For PDF, choose “Save as PDF” in the print window.</p>
-</dialog>
-<script>
-/* Export */
-const picked=()=>db.notes.filter(n=>$('scope').value==='all'||!cur||n.paper===cur);
-function toPDF(){
- const l=picked();if(!l.length)return alert('No notes to export yet.');
- const ids=[...new Set(l.map(n=>n.paper))];
- $('report').innerHTML=`<h1>Reading notes</h1><p>${new Date().toLocaleDateString()}, ${l.length} notes from ${ids.length} paper(s)</p>`+ids.map(i=>{const p=db.papers[i]||{title:''};
-  return`<h2>${esc(p.title)}</h2><p>${esc(cite(p))}</p>`+l.filter(n=>n.paper===i).map(n=>`<article style="border-color:${esc(n.color||'#f2b705')}"><p>“${esc(n.text)}”</p><p><b>Why:</b> ${esc(n.note)||'(no note)'}</p><p><small>${esc(n.id)}${n.page?', page '+esc(n.page):''}${n.tags?', tags: '+esc(n.tags):''}</small></p></article>`).join('')}).join('');
- $('exp').close();setTimeout(()=>print(),100);
-}
-function toExcel(){
- const l=picked();if(!l.length)return alert('No notes to export yet.');
- if(!window.XLSX)return alert('Excel tool did not load. Check your internet.');
- const cut=v=>String(v||'').slice(0,32000);
- const rows=l.map(n=>{const p=db.papers[n.paper]||{title:''};return{ID:n.id,'Paper title':cut(p.title),Authors:cut(p.authors),Year:p.year||'',Journal:p.journal||'',DOI:p.doi||'',Page:n.page||'',Quote:cut(n.text),'Why saved':cut(n.note),Tags:cut(n.tags),Type:COL[n.color]||'',Citation:cut(cite(p,n.page)),Saved:n.made?new Date(n.made).toLocaleDateString():''}});
- const ws=XLSX.utils.json_to_sheet(rows);
- ws['!cols']=[14,40,28,6,24,22,6,60,40,18,12,60,12].map(wch=>({wch}));
- ws['!autofilter']={ref:ws['!ref']};
- const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Notes');
- XLSX.writeFile(wb,'margin-notes.xlsx');$('exp').close();
-}
-[...document.querySelectorAll('#menu button')].find(b=>b.getAttribute('onclick')==='csv()')?.remove();
-header.insertAdjacentHTML('afterbegin','<button class="main" onclick="exp.showModal()">Export report</button>');
-
-/* Guest mode: notes stay on this device */
-$('new').insertAdjacentHTML('afterend','<button id="guest">Continue as guest</button>');
-$('guest').onclick=()=>{
- if(!ls['margin-v1-guest']&&ls['margin-v1'])ls['margin-v1-guest']=ls['margin-v1'];
- ls.uid='guest';ls.removeItem('seen');ls.removeItem('folder');location.reload();
-};
-if(ls.uid==='guest'){
- $('login').style.display='none';
- connect=()=>say('Drive needs an account. Press Log in.');
- $('out')?.remove();
- header.insertAdjacentHTML('afterbegin','<button id="leave">Log in</button>');
- $('leave').onclick=()=>{ls.removeItem('uid');location.reload()};
- say('Guest mode: notes stay in this browser.');
-}
-</script>
-<script>
-/* Each user: own Drive (folder made automatically) or a folder on the computer */
-let dir=null,written='';
-const driveName=s=>s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-async function myFolder(){
- if(ls.folder)try{if(!(await (await api(`${API}/${ls.folder}?fields=trashed`)).json()).trashed)return}catch(e){if(!token)throw e}
- const q="mimeType='application/vnd.google-apps.folder' and name='Margin Reader' and trashed=false";
- let f=(await (await api(`${API}?fields=files(id)&q=${encodeURIComponent(q)}`)).json()).files[0];
- if(!f)f=await (await api(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Margin Reader',mimeType:'application/vnd.google-apps.folder'})})).json();
- ls.folder=f.id;ls.removeItem('seen');
- const u=window.firebase?.apps.length&&firebase.auth().currentUser;
- if(u)firebase.firestore().collection('users').doc(u.uid).set({folder:f.id}).catch(()=>{});
-}
-connect=()=>{
- if(ls.uid==='guest')return say('Drive needs an account. Guests can use a computer folder.');
- if(!window.google)return say('Google is still loading. Try again.');
+ if(!window.google||!window.CONFIG?.driveClientId)return say('Drive is not ready. Check config.js.');
  google.accounts.oauth2.initTokenClient({client_id:CONFIG.driveClientId,scope:'https://www.googleapis.com/auth/drive.file',callback:async r=>{
-  if(!r.access_token)return say('Drive not connected.');
-  token=r.access_token;
-  try{await myFolder();await files();await sync();say('Drive connected: folder “Margin Reader”')}catch(e){say('Could not connect Drive. Try again.')}
+  if(!r.access_token)return;token=r.access_token;
+  try{folder=(await query("name='Margin Reader' and mimeType='application/vnd.google-apps.folder'"))[0]?.id
+   ||(await(await api(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Margin Reader',mimeType:'application/vnd.google-apps.folder'})})).json()).id;
+   await files();await sync();say('Drive connected')}catch(e){say('Could not connect Drive')}
  }}).requestAccessToken();
-};
-[...document.querySelectorAll('#menu button')].find(b=>b.getAttribute('onclick')==='setup(true)')?.remove();
-
-/* Computer folder (Chrome and Edge on computers) */
-async function listDir(){
- const l=[];for await(const h of dir.values())if(h.kind==='file'&&/\.pdf$/i.test(h.name))l.push(h.name);
- $('local').hidden=false;
- $('local').innerHTML=`<option value="">Folder PDFs (${l.length})</option>`+l.sort().map(n=>`<option>${esc(n)}</option>`).join('');
 }
-async function writeFile(name,data){const w=await (await dir.getFileHandle(name,{create:true})).createWritable();await w.write(data);await w.close()}
-async function saveDir(){
- if(!dir)return;const t=JSON.stringify(db);if(t===written)return;
- try{await writeFile('margin-data.json',t);written=t}catch(e){say('Could not write to the computer folder.')}
+async function sync(){
+ if(!token||!folder||busy)return;busy=1;
+ try{const f=(await query(`'${folder}' in parents and name='margin-data.json'`))[0];
+  if(f)merge(await(await api(`${API}/${f.id}?alt=media`)).json());
+  ls[KEY]=JSON.stringify(db);await upload('margin-data.json',ls[KEY],'application/json',f?.id);library();redraw();
+  if(!document.activeElement.dataset.k)render();
+ }catch(e){say('Sync failed, notes are safe here')}busy=0;
 }
-async function useDir(change){
- const key='dir-'+(ls.uid||'');
- try{
-  let h=change?null:await store('readonly',s=>s.get(key));
-  if(!h||await h.requestPermission({mode:'readwrite'})!=='granted')h=await showDirectoryPicker({mode:'readwrite'});
-  dir=h;store('readwrite',s=>s.put(h,key));
-  try{
-   const far=JSON.parse(await (await (await dir.getFileHandle('margin-data.json')).getFile()).text());
-   const all=new Map(db.notes.map(n=>[n.id,n])),gone=new Set([...(db.gone||[]),...(far.gone||[])]);
-   far.notes.forEach(n=>{const o=all.get(n.id);if(!o||(n.t||0)>(o.t||0))all.set(n.id,n)});
-   db.notes=[...all.values()].filter(n=>!gone.has(n.id));db.papers={...far.papers,...db.papers};db.gone=[...gone];persist();
-  }catch(e){if(e.name!=='NotFoundError')throw e}
-  await listDir();await saveDir();refresh();say('Folder connected: '+dir.name);
- }catch(e){dir=null;if(e.name!=='AbortError')say('Could not use that folder.')}
-}
-setInterval(saveDir,5000);
-if(window.showDirectoryPicker){
- header.insertAdjacentHTML('beforeend','<button id="desk">Connect computer folder</button><select id="local" aria-label="Folder PDFs" hidden></select>');
- header.insertBefore($('desk'),$('drive'));header.insertBefore($('local'),$('drive'));
- $('desk').onclick=()=>useDir(false);
- $('menu').insertAdjacentHTML('beforeend','<button onclick="useDir(true)">Change computer folder</button>');
- $('local').onchange=async e=>{if(e.target.value)try{await openData(await (await (await dir.getFileHandle(e.target.value)).getFile()).arrayBuffer())}catch(x){say('Could not open the file.')}};
-}
-
-/* A PDF you open is also kept in the connected storage */
-async function openAndKeep(f){
- if(!f)return;const buf=await f.arrayBuffer();await openData(buf);
- if(!isPDF(buf))return;
- try{
-  if(token&&!(await find(`name='${driveName(f.name)}'`)).length){await upload(f.name,f,'application/pdf');await files();say('Saved to Drive')}
-  if(dir){try{await dir.getFileHandle(f.name)}catch(e){await writeFile(f.name,f);await listDir()}}
- }catch(e){say('Opened, but could not save a copy.')}
-}
-$('file').onchange=async e=>{await openAndKeep(e.target.files[0]);e.target.value=''};
-document.ondrop=e=>{e.preventDefault();openAndKeep(e.dataTransfer.files[0])};
-</script>
-<div id="stats" class="hint" style="padding:3px 10px;font-size:13px"></div>
-<script>
-header.insertAdjacentHTML('afterbegin','<img src="logo.svg" alt="Margin" width="32" height="32">');
-$('login').querySelector('h1').insertAdjacentHTML('beforebegin','<img src="logo.svg" alt="" width="72" height="72">');
-let live='';
-function stats(){
- const today=new Date().toDateString();
- $('stats').textContent=`Papers: ${Object.keys(db.papers).length} | Saved lines: ${db.notes.length} | Today: ${db.notes.filter(n=>n.made&&new Date(n.made).toDateString()===today).length} | This paper: ${db.notes.filter(n=>n.paper===cur).length}${live}`;
-}
-setInterval(stats,1000);stats();
-if(window.firebase?.apps.length){let beat,stop;
- firebase.auth().onAuthStateChanged(u=>{
-  clearInterval(beat);stop&&stop();live='';if(!u)return;
-  const c=firebase.firestore().collection('presence'),ping=()=>{if(!document.hidden)c.doc(u.uid).set({t:Date.now()}).catch(()=>{})};
-  ping();beat=setInterval(ping,60000);
-  stop=c.onSnapshot(q=>{live=` | Online now: ${q.docs.filter(d=>Date.now()-d.data().t<150000).length} | Members: ${q.size}`},()=>{live=''});
- });
-}
+$('drive').onchange=async e=>{const id=e.target.value;if(id)try{await open(await(await api(`${API}/${id}?alt=media`)).arrayBuffer(),e.target.selectedOptions[0].text)}catch(x){say('Could not open the file')}};
+library();show('read');save();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
-</body>
-</html>
+</script></body></html>
