@@ -431,6 +431,9 @@ $('find').onkeydown=async e=>{
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
+<script>
+addEventListener('error',e=>{const m=document.getElementById('msg');if(m)m.textContent='Error: '+(e.message||'a file did not load')});
+</script>
 <style>
 #login{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 #login div{width:100%;max-width:340px}
@@ -458,7 +461,7 @@ $('find').onkeydown=async e=>{
   if(p.length<6)return msg('Password needs at least 6 characters.');
   msg('Please wait…');
   try{await auth[make?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'](u+'@margin-users.example.com',p)}
-  catch(e){msg(e.code==='auth/email-already-in-use'?'That username is taken.':e.code==='auth/network-request-failed'?'No internet connection.':make?'Could not create the account.':'Wrong username or password.')}
+  catch(e){msg(e.code==='auth/email-already-in-use'?'That username is taken.':e.code==='auth/network-request-failed'?'No internet connection.':e.code==='auth/operation-not-allowed'||e.code==='auth/configuration-not-found'?'Turn on Email/Password in Firebase Authentication.':(make?'Could not create the account. ':'Wrong username or password. ')+(e.code||e.message))}
  };
  $('in').onclick=()=>enter(false);$('new').onclick=()=>enter(true);
  $('pw').onkeydown=e=>{if(e.key==='Enter')enter(false)};
@@ -470,6 +473,7 @@ $('find').onkeydown=async e=>{
    ls.uid=user.uid;ls.removeItem('seen');ls.removeItem('folder');
    return location.reload();
   }
+  $('login').style.display='none';
   try{const f=(await users.doc(user.uid).get()).data()?.folder;if(f)ls.folder=f}
   catch(e){say('Could not load your profile. Check the Firestore rules.')}
   $('login').style.display='none';
