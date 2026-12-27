@@ -85,11 +85,17 @@ body.reading footer,body.reading.notop header{display:none}body.reading #view{pa
 #home .by{margin:36px 0 4px;font-size:22px}
 #dock{flex-wrap:wrap;justify-content:center;overflow:visible;width:max-content;max-width:96vw;border-radius:22px}#dock select,#dock input:not([type=range]){background:#ffffff14;border-color:#ffffff26;color:#fff}#dock option{color:#000}#dock #find{width:100px}#dock #pg{width:60px}
 body.reading #view{padding-bottom:130px}#edit{position:fixed;z-index:6;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(340px,96vw);padding:10px;border-radius:18px;background:var(--card);box-shadow:0 8px 30px #0006}#edit b{width:28px;height:28px;border-radius:50%;cursor:pointer}
-body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:var(--line);touch-action:none}#grip:hover{background:var(--acc)}#side[hidden]+*,#view[hidden]~#grip,body.noside #side,body.noside #grip,body.focus #grip{display:none}
+body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:var(--line);touch-action:none}#grip:hover{background:var(--acc)}#view[hidden]~#grip,body.noside #side,body.noside #grip,body.focus #grip{display:none}
 @media(max-width:800px){#grip{display:none}body.sideopen #side:not([hidden]){display:block!important;position:absolute;inset:0 0 0 auto;width:82vw!important;z-index:4;background:var(--card)}#dock button,#dock select{padding:5px 8px;font-size:13px;min-height:34px}#dock #op{display:none}body.reading #view{padding-bottom:190px}}
 #showdock{display:none;position:fixed;z-index:4;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:#0b1a2c;color:#fff;border-radius:30px}body.reading.nodock #showdock{display:block}body.nodock #dock{display:none}body.reading.nodock #view{padding-bottom:70px}
 #rl label{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 @page{margin:14mm}@media print{body{background:#fff!important}#print{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.sheet{background:#fff;color:#0f1f33;border-top:6px solid #0f7c72;border-radius:6px;box-shadow:0 8px 28px #0002;padding:clamp(14px,4vw,44px);margin:18px 0}
+.sheet h3{margin-top:0;border-bottom:2px solid #e9a825;padding-bottom:8px}.pick{display:flex;gap:10px;align-items:flex-start}.pick>input{margin-top:26px;width:20px;height:20px;flex:none}.pick .note{flex:1;min-width:0}
+.sheet .note{--card:#f5f8f8;--ink:#0f1f33;--mute:#5a6b7d;--line:#d8e1e0;color:var(--ink)}#selbar{margin-top:10px}
+#paper{position:fixed;left:-9999px;top:0}.a4{width:794px;height:1123px;padding:56px;background:#fff;color:#0f1f33;display:flex;flex-direction:column;font:15px/1.6 Literata,Georgia,serif}
+.a4 .body{flex:1;min-height:0;overflow:hidden}.a4 footer{font-size:11px;color:#5a6b7d;text-align:center}.a4 small{color:#5a6b7d}.a4 h2{font-size:19px;line-height:1.35;margin:22px 0 4px;color:#0f7c72}
+.a4 .cover{background:#0f1f33;color:#fff;padding:26px;border-bottom:5px solid #e9a825}.a4 .cover h1{margin:0 0 6px;font-size:28px}.a4 .q{border-left:6px solid;background:#f5f8f8;padding:10px 14px;margin-top:10px;overflow-wrap:anywhere}.a4 .mine{padding:6px 20px;color:#0f5f58;overflow-wrap:anywhere}
 </style></head><body>
 <header><button onclick="toggleLeft()" aria-label="Side panel">☰</button><img src="logo.svg" width="30" height="30" alt="Margin">
 <button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
@@ -102,12 +108,12 @@ body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:
 <button onclick="exportPDF()">Export PDF</button><button onclick="theme()" id="th">Theme</button><button onclick="toc()">Contents</button><button onclick="speak()" id="tts">Read aloud</button><button onclick="focusMode()">Focus</button><button onclick="help.showModal()" aria-label="Shortcuts">?</button><button onclick="about.showModal()">About</button><button id="who" title="Change username"></button></header>
 <div id="bar"></div>
 <main><nav id="left" aria-label="Folders and contents"></nav>
-<div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><div id="lb"></div><p class="by"><span class="name">Anindo Paul Sourav</span></p></div>
+<div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><p><button id="hn" onclick="show('notes')">📝 My notes</button></p><div id="lb"></div><p class="by"><span class="name">Anindo Paul Sourav</span></p></div>
 <div id="view" hidden></div><aside id="side" hidden></aside>
 <div id="notes" hidden><div>
 <div class="row"><h2 style="margin-right:auto">My notes</h2><button class="main" onclick="report()">PDF report</button><button class="main" onclick="report()">Word report</button><button onclick="excel()">Excel</button></div>
 <div class="row"><select id="scope"><option value="all">All papers</option><option value="cur">Current paper</option></select><select id="cs"><option>APA</option><option>IEEE</option><option>BibTeX</option></select><input id="q" type="search" placeholder="Search notes"></div>
-<div id="list"></div></div></div>
+<div class="row" id="selbar"><button id="sa">Select all</button><button id="sn">Clear selection</button><button class="main" id="dl"></button></div><div id="list"></div></div></div>
 </main>
 <footer>Developed by <button class="name" onclick="about.showModal()">Anindo Paul Sourav</button></footer><span id="msg" role="status"></span>
 <div id="pop" hidden></div><button id="showdock" onclick="hideDock()">▲ Tools</button>
@@ -119,6 +125,7 @@ body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),ls=localStorage,all=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -289,7 +296,7 @@ function makeReport(type){
  +g.map((n,i)=>`<table width="100%" style="border-collapse:collapse;margin-bottom:10pt;break-inside:avoid"><tr><td width="6" bgcolor="${esc(n.color||COL[0])}" style="background:${esc(n.color||COL[0])}"></td><td bgcolor="#f5f8f8" style="background:#f5f8f8;padding:9pt 13pt"><div style="font-size:9pt;color:#5a6b7d">${k+1}.${i+1}, page ${esc(n.page)}</div><div>“${esc(n.text)}”</div>${n.note?`<div style="margin-top:6pt;color:#0f5f58"><b>Note:</b> ${esc(n.note)}</div>`:''}${n.tags?`<div style="font-size:9pt;color:#5a6b7d">Tags: ${esc(n.tags)}</div>`:''}</td></tr></table>`).join('')).join('')
  +`<h2 style="color:#0f7c72">References</h2>${G.map(([p])=>`<p style="margin-left:24pt;text-indent:-24pt">${esc(cite(p))}</p>`).join('')}<p style="text-align:center;color:#5a6b7d;font-size:9pt;margin-top:24pt">Developed by Anindo Paul Sourav</p></div>`;
  $('rep').close();
- if(type==='pdf'){$('print').innerHTML=html;const t=document.title;document.title=safe(title);say('Choose "Save as PDF" in the print window');return setTimeout(()=>{print();document.title=t},150)}
+ if(type==='pdf')return pdfNotes(l,title);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:595pt 842pt;margin:54pt}div.S{page:S}</style></head><body><div class="S">'+html+'</div></body></html>'],{type:'application/msword'}));a.download=safe(title)+'.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function excel(){
  const l=picked();if(!l.length)return say('No notes to export');const title=ask('Reading notes');if(!title)return;
@@ -476,6 +483,39 @@ function hideDock(){ls.nodock=ls.nodock?'':1;document.body.classList.toggle('nod
 document.body.classList.toggle('nodock',!!ls.nodock);
 {const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('dock').append(b)};add('📄 Report',report);add('▼ Hide',hideDock);
  const x=document.querySelector('#dock [onclick="exportPDF()"]');if(x)x.textContent='Marked PDF'}
+/* Notes as paper sheets, with selection and one combined PDF */
+const chosen=new Set();
+const shown=()=>picked().filter(n=>chosen.has(n.id));
+function count(){const c=shown().length;$('dl').textContent=c?`⬇ Download PDF (${c} selected)`:'⬇ Download PDF (all shown)'}
+const render0=render;
+render=()=>{if(view!=='notes')return render0();
+ $('list').innerHTML=groups(picked()).map(([p,l])=>`<section class="sheet"><h3>${esc(p.title)}</h3>`+l.map(n=>`<div class="pick"><input type="checkbox" data-sel="${esc(n.id)}" aria-label="Select note" ${chosen.has(n.id)?'checked':''}>${card(n,1)}</div>`).join('')+'</section>').join('')||'<p class="mute">No notes yet. Open a paper, select a line and tap a colour.</p>';count()};
+$('q').oninput=$('scope').onchange=$('cs').onchange=()=>render();
+$('list').addEventListener('change',e=>{const i=e.target.dataset.sel;if(i){e.target.checked?chosen.add(i):chosen.delete(i);count()}});
+$('sa').onclick=()=>{picked().forEach(n=>chosen.add(n.id));render()};
+$('sn').onclick=()=>{chosen.clear();render()};
+$('dl').onclick=()=>pdfNotes(shown().length?shown():picked(),'My reading notes');
+let making=0;
+async function pdfNotes(list,title){
+ if(making)return;if(!list.length)return say('No notes to export');
+ if(!window.html2canvas||!window.PDFLib)return say('PDF tools did not load. Check the internet and reload.');
+ making=1;say('Making your PDF…');const box=document.createElement('div');box.id='paper';document.body.append(box);
+ try{const pages=[];let body;
+  const page=()=>{const p=document.createElement('div');p.className='a4';p.innerHTML='<div class="body"></div><footer>Developed by Anindo Paul Sourav</footer>';box.append(p);pages.push(p);body=p.firstChild};
+  const put=h=>{const d=document.createElement('div');d.innerHTML=h;body.append(d);if(body.scrollHeight>body.clientHeight&&body.children.length>1){d.remove();page();body.append(d)}};
+  const parts=(t,z=700)=>String(t).match(new RegExp('[\\s\\S]{1,'+z+'}(\\s|$)|[\\s\\S]{1,'+z+'}','g'))||[];
+  page();put(`<div class="cover"><h1>${esc(title)}</h1>${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, ${list.length} notes</div>`);
+  groups(list).forEach(([p,l],k)=>{put(`<h2>${k+1}. ${esc(p.title)}</h2><small>${esc(cite(p))}</small>`);
+   l.forEach(n=>{const q=parts(n.text);q.forEach((t,i)=>put(`<div class="q" style="border-color:${esc(n.color||COL[0])}">${i?'':`<small>Page ${esc(n.page)}</small><br>`}${esc(t)}</div>`));
+    if(n.note)parts('Note: '+n.note).forEach(t=>put(`<div class="mine">${esc(t)}</div>`))})});
+  await document.fonts.ready;
+  const out=await PDFLib.PDFDocument.create();out.setTitle(title);
+  for(const[i,p]of pages.entries()){say(`Making page ${i+1} of ${pages.length}…`);
+   const c=await html2canvas(p,{scale:2,backgroundColor:'#ffffff'}),img=await out.embedJpg(c.toDataURL('image/jpeg',.92));
+   out.addPage([595.28,841.89]).drawImage(img,{x:0,y:0,width:595.28,height:841.89});c.width=0}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'}));a.download=safe(title)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('PDF downloaded')
+ }catch(e){say('Could not make the PDF: '+e.message)}
+ box.remove();making=0}
 library();show('home');save();retitle();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
