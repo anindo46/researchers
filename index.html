@@ -87,6 +87,9 @@ body.reading footer,body.reading.notop header{display:none}body.reading #view{pa
 body.reading #view{padding-bottom:130px}#edit{position:fixed;z-index:6;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(340px,96vw);padding:10px;border-radius:18px;background:var(--card);box-shadow:0 8px 30px #0006}#edit b{width:28px;height:28px;border-radius:50%;cursor:pointer}
 body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:var(--line);touch-action:none}#grip:hover{background:var(--acc)}#side[hidden]+*,#view[hidden]~#grip,body.noside #side,body.noside #grip,body.focus #grip{display:none}
 @media(max-width:800px){#grip{display:none}body.sideopen #side:not([hidden]){display:block!important;position:absolute;inset:0 0 0 auto;width:82vw!important;z-index:4;background:var(--card)}#dock button,#dock select{padding:5px 8px;font-size:13px;min-height:34px}#dock #op{display:none}body.reading #view{padding-bottom:190px}}
+#showdock{display:none;position:fixed;z-index:4;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:#0b1a2c;color:#fff;border-radius:30px}body.reading.nodock #showdock{display:block}body.nodock #dock{display:none}body.reading.nodock #view{padding-bottom:70px}
+#rl label{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+@page{margin:14mm}@media print{body{background:#fff!important}#print{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <header><button onclick="toggleLeft()" aria-label="Side panel">☰</button><img src="logo.svg" width="30" height="30" alt="Margin">
 <button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
@@ -102,12 +105,13 @@ body.notoc #left .toc{display:none}#grip{width:7px;cursor:col-resize;background:
 <div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><div id="lb"></div><p class="by"><span class="name">Anindo Paul Sourav</span></p></div>
 <div id="view" hidden></div><aside id="side" hidden></aside>
 <div id="notes" hidden><div>
-<div class="row"><h2 style="margin-right:auto">My notes</h2><button class="main" onclick="report('pdf')">PDF report</button><button class="main" onclick="report('word')">Word report</button><button onclick="excel()">Excel</button></div>
+<div class="row"><h2 style="margin-right:auto">My notes</h2><button class="main" onclick="report()">PDF report</button><button class="main" onclick="report()">Word report</button><button onclick="excel()">Excel</button></div>
 <div class="row"><select id="scope"><option value="all">All papers</option><option value="cur">Current paper</option></select><select id="cs"><option>APA</option><option>IEEE</option><option>BibTeX</option></select><input id="q" type="search" placeholder="Search notes"></div>
 <div id="list"></div></div></div>
 </main>
 <footer>Developed by <button class="name" onclick="about.showModal()">Anindo Paul Sourav</button></footer><span id="msg" role="status"></span>
-<div id="pop" hidden></div><div id="edit" hidden></div><input type="file" id="addIn" accept="application/pdf" multiple hidden><input type="file" id="folderIn" webkitdirectory multiple hidden>
+<div id="pop" hidden></div><button id="showdock" onclick="hideDock()">▲ Tools</button>
+<dialog id="rep"><h2>Export report</h2><input id="rt" value="Reading report" aria-label="Report title" style="width:100%"><p><button onclick="pickRep('cur')">Current paper</button> <button onclick="pickRep('all')">All papers</button></p><p class="mute">Or tick the papers you want:</p><div id="rl"></div><p><button class="main" onclick="makeReport('pdf')">Save as PDF</button> <button class="main" onclick="makeReport('word')">Download Word</button> <button onclick="rep.close()">Cancel</button></p></dialog><div id="edit" hidden></div><input type="file" id="addIn" accept="application/pdf" multiple hidden><input type="file" id="folderIn" webkitdirectory multiple hidden>
 <div id="dock" hidden><button onclick="toggleLeft()">☰</button><button onclick="goPage(+$('pg').value-1)" aria-label="Previous page">‹</button><span id="pn"></span><button onclick="goPage(+$('pg').value+1)" aria-label="Next page">›</button><button onclick="zoom(scale/1.2)">−</button><button onclick="zoom(scale*1.2)">+</button><button onclick="theme()">◐</button><button id="topb" onclick="flip('notop')">Hide top</button><button id="autob" onclick="flip('auto')">Auto hide</button></div><button id="unfocus" onclick="focusMode()">Exit focus</button>
 <dialog id="about"><h2 class="name">Anindo Paul Sourav</h2><p>Graduate Research Assistant, Geochemical Research Laboratory, University of Barishal<br>B.Sc. (Honours) in Geology &amp; Mining, 2022–2026</p><p>Research: GIS, remote sensing, coastal and environmental research, shoreline dynamics with machine learning.</p><p>Email: <a href="mailto:anindo.glm@gmail.com">anindo.glm@gmail.com</a></p><h3>Read my research</h3><p>First-author paper in <i>Coastal Engineering</i> on shoreline dynamics of the Bhola island coast (DSAS + machine learning).<br><a href="https://doi.org/10.1016/j.coastaleng.2026.105134" target="_blank" rel="noopener">https://doi.org/10.1016/j.coastaleng.2026.105134</a></p><form method="dialog"><button class="main">Close</button></form></dialog>
 <dialog id="help"><h2>Shortcuts</h2><p>O: open PDF<br>/: find<br>← →: previous or next page<br>+ −: zoom<br>T: theme<br>F: focus mode<br>N: notes<br>Esc: leave focus mode</p><form method="dialog"><button class="main">Close</button></form></dialog>
@@ -240,7 +244,7 @@ function cite(p={},page){
  const a=p.authors||'Unknown author',y=p.year||'n.d.',d=p.doi?' https://doi.org/'+p.doi:'',s=$('cs').value;
  if(s==='BibTeX')return`@article{${a.split(/[,; ]/)[0]}${p.year||''}, author={${a.replace(/;\s*/g,' and ')}}, title={${p.title}}, journal={${p.journal||''}}, year={${p.year||''}}, doi={${p.doi||''}}}`;
  if(s==='IEEE')return`${a}, “${p.title},” ${p.journal||''}, ${y}${page?', p. '+page:''}.${d}`;
- return`${a} (${y}). ${p.title}. ${p.journal||''}.${d}${page?' (p. '+page+')':''}`;
+ return`${a} (${y}). ${p.title}.${p.journal?' '+p.journal+'.':''}${d}${page?' (p. '+page+')':''}`;
 }
 const card=(n,full)=>`<div class="note" data-id="${esc(n.id)}" style="border-color:${esc(n.color||COL[0])}"><q>${esc(n.text)}</q><small>Page ${esc(n.page||'?')}, ${esc(n.id)}</small>
 <textarea rows="2" data-k="note" placeholder="Why did I save this?">${esc(n.note)}</textarea>
@@ -268,16 +272,25 @@ setInterval(()=>db.notes.forEach(n=>{if(n.remind&&n.done!==n.remind&&new Date(n.
 /* Reports */
 const ask=d=>(prompt('Title for this export:',d)||'').trim();
 const safe=t=>t.replace(/[\\/:*?"<>|']/g,' ').slice(0,90);
-function report(type){
- const l=picked();if(!l.length)return say('No notes to export');const title=ask('Reading notes');if(!title)return;const G=groups(l);
- const html=`<div style="font-family:Cambria,Georgia,serif;font-size:11pt;line-height:1.5;color:#17263a">
-<table width="100%" style="border-collapse:collapse"><tr><td bgcolor="#17263a" style="background:#17263a;padding:18pt;border-bottom:4pt solid #f2b705;color:#fff"><div style="font-size:24pt;color:#fff"><b>${esc(title)}</b></div><div style="color:#fff">${esc(user)} | ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} | ${l.length} notes from ${G.length} papers</div></td></tr></table>
-<h2>Contents</h2><ol>${G.map(([p,g])=>`<li>${esc(p.title)} (${g.length})</li>`).join('')}</ol>`
- +G.map(([p,g],k)=>`<h2 style="color:#0b6e69;border-bottom:1pt solid #d5dde5">${k+1}. ${esc(p.title)}</h2>`+g.map((n,i)=>`<table width="100%" style="border-collapse:collapse;margin-bottom:10pt;break-inside:avoid"><tr><td style="border-left:5pt solid ${esc(n.color||COL[0])};background:#f5f7f9;padding:8pt 12pt"><p><b>${k+1}.${i+1}</b> “${esc(n.text)}” <span style="color:#617084">(p. ${esc(n.page)})</span></p>${n.note?`<p><b>Why it matters:</b> ${esc(n.note)}</p>`:''}${n.tags?`<p style="color:#617084">Tags: ${esc(n.tags)}</p>`:''}</td></tr></table>`).join('')).join('')
- +`<h2>References</h2>${G.map(([p])=>`<p style="margin-left:24pt;text-indent:-24pt">${esc(cite(p))}</p>`).join('')}<p style="text-align:center;color:#617084;margin-top:24pt">Developed by Anindo</p></div>`;
- if(type==='pdf'){$('print').innerHTML=html;const t=document.title;document.title=safe(title);return setTimeout(()=>{print();document.title=t},100)}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:595pt 842pt;margin:56pt}div.S{page:S}</style></head><body><div class="S">'+html+'</div></body></html>'],{type:'application/msword'}));a.download=safe(title)+'.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
+function report(){
+ const ids=[...new Set(db.notes.map(n=>n.paper))];if(!ids.length)return say('No highlights yet. Mark some lines first.');
+ $('rl').innerHTML=ids.map(i=>`<label><input type="checkbox" value="${esc(i)}" ${view!=='read'||!cur||!ids.includes(cur)||i===cur?'checked':''}> <span>${esc((db.papers[i]||{title:'Paper'}).title)} (${db.notes.filter(n=>n.paper===i).length})</span></label>`).join('');
+ $('rep').showModal()}
+const pickRep=k=>all('#rl input').forEach(c=>c.checked=k==='all'||c.value===cur);
+function makeReport(type){
+ const ids=[...all('#rl input:checked')].map(c=>c.value),l=db.notes.filter(n=>ids.includes(n.paper));if(!l.length)return say('Select at least one paper');
+ const title=$('rt').value.trim()||'Reading report',G=groups(l),date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const stat=(n,t)=>`<td width="33%" align="center" style="background:#eef6f5;border:3pt solid #fff;padding:10pt"><span style="font-size:20pt;color:#0f7c72"><b>${n}</b></span><br>${t}</td>`;
+ const html=`<div style="font-family:Cambria,Georgia,serif;font-size:11pt;line-height:1.55;color:#0f1f33">
+<table width="100%" style="border-collapse:collapse"><tr><td bgcolor="#0f1f33" style="background:#0f1f33;padding:26pt 22pt;border-bottom:5pt solid #e9a825"><div style="font-size:25pt;line-height:1.25;color:#ffffff"><b>${esc(title)}</b></div><div style="color:#bfe6df;margin-top:8pt">${user!=='Reader'?'Prepared by '+esc(user)+', ':''}${date}</div></td></tr></table>
+<table width="100%" style="border-collapse:collapse;margin:14pt 0"><tr>${stat(G.length,'Papers')}${stat(l.length,'Highlights')}${stat(l.filter(n=>n.note).length,'Personal notes')}</tr></table>
+<h2 style="color:#0f7c72">Contents</h2><ol>${G.map(([p,g])=>`<li>${esc(p.title)} (${g.length})</li>`).join('')}</ol>`
+ +G.map(([p,g],k)=>`<h2 style="color:#0f1f33;border-bottom:2pt solid #0f7c72;padding-bottom:4pt;margin-top:22pt;break-after:avoid">${k+1}. ${esc(p.title)}</h2><p style="color:#5a6b7d;font-size:10pt">${esc([p.authors,p.journal,p.year].filter(Boolean).join(', '))}${p.doi?`<br><a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>`:''}</p>`
+ +g.map((n,i)=>`<table width="100%" style="border-collapse:collapse;margin-bottom:10pt;break-inside:avoid"><tr><td width="6" bgcolor="${esc(n.color||COL[0])}" style="background:${esc(n.color||COL[0])}"></td><td bgcolor="#f5f8f8" style="background:#f5f8f8;padding:9pt 13pt"><div style="font-size:9pt;color:#5a6b7d">${k+1}.${i+1}, page ${esc(n.page)}</div><div>“${esc(n.text)}”</div>${n.note?`<div style="margin-top:6pt;color:#0f5f58"><b>Note:</b> ${esc(n.note)}</div>`:''}${n.tags?`<div style="font-size:9pt;color:#5a6b7d">Tags: ${esc(n.tags)}</div>`:''}</td></tr></table>`).join('')).join('')
+ +`<h2 style="color:#0f7c72">References</h2>${G.map(([p])=>`<p style="margin-left:24pt;text-indent:-24pt">${esc(cite(p))}</p>`).join('')}<p style="text-align:center;color:#5a6b7d;font-size:9pt;margin-top:24pt">Developed by Anindo Paul Sourav</p></div>`;
+ $('rep').close();
+ if(type==='pdf'){$('print').innerHTML=html;const t=document.title;document.title=safe(title);say('Choose "Save as PDF" in the print window');return setTimeout(()=>{print();document.title=t},150)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:595pt 842pt;margin:54pt}div.S{page:S}</style></head><body><div class="S">'+html+'</div></body></html>'],{type:'application/msword'}));a.download=safe(title)+'.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function excel(){
  const l=picked();if(!l.length)return say('No notes to export');const title=ask('Reading notes');if(!title)return;
  const ws=XLSX.utils.aoa_to_sheet([[title],['Paper','Page','Quote','Why','Tags','Citation'],...l.map(n=>[db.papers[n.paper]?.title,n.page,n.text.slice(0,32000),n.note,n.tags,cite(db.papers[n.paper],n.page)]),[],['Developed by Anindo']]);
@@ -459,6 +472,10 @@ const grip=document.createElement('div');grip.id='grip';$('side').before(grip);
 if(ls.sw)$('side').style.width=ls.sw+'px';
 grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);grip.onpointermove=m=>{const w=Math.max(220,Math.min(innerWidth*.55,innerWidth-m.clientX));$('side').style.width=w+'px';ls.sw=w};grip.onpointerup=()=>{grip.onpointermove=null;fit()}};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.closest('input,textarea')&&!$('view').hidden){e.preventDefault();undo()}});
+function hideDock(){ls.nodock=ls.nodock?'':1;document.body.classList.toggle('nodock',!!ls.nodock);wake()}
+document.body.classList.toggle('nodock',!!ls.nodock);
+{const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('dock').append(b)};add('📄 Report',report);add('▼ Hide',hideDock);
+ const x=document.querySelector('#dock [onclick="exportPDF()"]');if(x)x.textContent='Marked PDF'}
 library();show('home');save();retitle();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
