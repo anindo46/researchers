@@ -80,6 +80,9 @@ body.noleft #left{display:none}main{position:relative}
 body.reading footer,body.reading.notop header{display:none}body.reading #view{padding-bottom:80px}
 #msg:not(:empty){position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;border-radius:30px;background:#0b1a2c;color:#fff;border:1px solid var(--gold);animation:rise .2s}
 @media(max-width:800px){#left{position:absolute;inset:0 auto 0 0;z-index:4;width:82vw;max-width:300px;box-shadow:8px 0 30px #0007}#pop{bottom:84px}}
+#left summary{cursor:pointer;padding:9px 8px;font-weight:700;overflow-wrap:anywhere}#left small{display:block;padding:0 26px;color:#9fb3c2}#left .sub{margin-left:12px}
+#left details.pc{margin-top:10px;border:1px dashed #52cdbd88;border-radius:12px;background:#52cdbd14}#left .pc>summary{color:#7fe3d3}
+#home .by{margin:36px 0 4px;font-size:22px}
 </style></head><body>
 <header><button onclick="toggleLeft()" aria-label="Side panel">☰</button><img src="logo.svg" width="30" height="30" alt="Margin">
 <button class="main" onclick="file.click()">Open PDF</button><input type="file" id="file" accept="application/pdf" hidden>
@@ -92,7 +95,7 @@ body.reading footer,body.reading.notop header{display:none}body.reading #view{pa
 <button onclick="exportPDF()">Export PDF</button><button onclick="theme()" id="th">Theme</button><button onclick="toc()">Contents</button><button onclick="speak()" id="tts">Read aloud</button><button onclick="focusMode()">Focus</button><button onclick="help.showModal()" aria-label="Shortcuts">?</button><button onclick="about.showModal()">About</button><button id="who" title="Change username"></button></header>
 <div id="bar"></div>
 <main><nav id="left" aria-label="Folders and contents"></nav>
-<div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><p class="by"><span class="name">Anindo Paul Sourav</span></p><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><div id="lb"></div></div>
+<div id="home"><img src="logo.svg" width="92" alt="Margin logo"><h1>Read deeply. Mark what matters.</h1><svg id="waves" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30Q100 0 200 28T400 30T600 20"/><path pathLength="1" d="M0 52Q100 22 200 50T400 52T600 42"/><path pathLength="1" d="M0 74Q100 44 200 72T400 74T600 64"/></svg><p class="mute">Open a PDF, drop it here, or connect a folder on your PC.</p><button class="main" onclick="file.click()">Open PDF</button> <button onclick="connectPC()">Connect PC folder</button><div id="lb"></div><p class="by"><span class="name">Anindo Paul Sourav</span></p></div>
 <div id="view" hidden></div><aside id="side" hidden></aside>
 <div id="notes" hidden><div>
 <div class="row"><h2 style="margin-right:auto">My notes</h2><button class="main" onclick="report('pdf')">PDF report</button><button class="main" onclick="report('word')">Word report</button><button onclick="excel()">Excel</button></div>
@@ -111,7 +114,7 @@ body.reading footer,body.reading.notop header{display:none}body.reading #view{pa
 <script>
 const $=i=>document.getElementById(i),ls=localStorage,all=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const say=t=>$('msg').textContent=t||'';clearTimeout(window.mt);if(t)window.mt=setTimeout(()=>$('msg').textContent='',4500);
+const say=t=>{$('msg').textContent=t||'';clearTimeout(window.mt);if(t)window.mt=setTimeout(()=>$('msg').textContent='',4500)};
 const COL=['#f2b705','#ef7d22','#d6455d','#e655a6','#8e5bd1','#3b7ddd','#12a5a5','#2e9e5b','#8a6d4b','#17263a'];
 let user=ls.mname||'';
 user=user||'Reader';
@@ -287,7 +290,7 @@ async function crossref(id){
  const p=db.papers[id];if(!p.doi)return;
  try{const m=(await(await fetch('https://api.crossref.org/works/'+encodeURIComponent(p.doi))).json()).message;
   Object.assign(p,{title:m.title?.[0]||p.title,journal:m['container-title']?.[0]||'',year:m.issued?.['date-parts']?.[0]?.[0]||'',authors:(m.author||[]).map(a=>`${a.family}, ${(a.given||'').split(/[ -]/).map(x=>x?x[0]+'.':'').join(' ')}`).join('; ')});
-  save();library();render()}catch(e){}
+  save();library();render();side()}catch(e){}
 }
 
 async function marked(id){
@@ -372,16 +375,27 @@ lib=function(){const P=Object.entries(db.papers),F=db.folders||[],q=query.toLowe
  +pc.map(([f,i])=>`<div class="paper"><button data-f="${i}">📄 ${esc(f.path)}</button></div>`).join('')
  +(list.length||pc.length?'':'<p class="mute">No papers here yet. Open a PDF and it will be saved.</p>')
  +(P.length?'<p><button onclick="clearAll()">Clear all data</button></p>':'');
- const i=$('ls');i.oninput=()=>{query=i.value;lib();$('ls').focus()}};
-async function side(){const box=$('left');box.innerHTML='';
- const add=(t,go,on,depth=0)=>{const b=document.createElement('button');b.textContent=t;b.style.paddingLeft=12+depth*14+'px';if(on)b.className='on';b.onclick=()=>{go();if(innerWidth<=800)toggleLeft(true)};box.append(b)};
- const head=t=>{const h=document.createElement('h3');h.textContent=t;box.append(h)};
- if(!reading()){head('Library');const pick=k=>()=>{folder=k;show('home')};
-  add('All papers',pick('*'),folder==='*');(db.folders||[]).forEach(f=>add('📁 '+f,pick(f),folder===f));add('Not in a folder',pick(''),folder==='');
-  if(pcFiles.length)add('💻 '+pcName,pick('pc'),folder==='pc');add('＋ New folder',()=>{newFolder();side()});add('Connect PC folder',connectPC);return}
- head('Contents');const doc=pdf,o=await doc.getOutline().catch(()=>null);if(doc!==pdf||!reading())return;box.innerHTML='';head('Contents');
- const walk=(l,d)=>l.forEach(i=>{add(i.title,async()=>{try{const t=typeof i.dest==='string'?await doc.getDestination(i.dest):i.dest;goPage(await doc.getPageIndex(t[0])+1)}catch(e){say('This link could not be opened')}},0,d);walk(i.items||[],d+1)});
- if(o?.length)walk(o,0);else for(let n=1;n<=doc.numPages;n++)add('Page '+n,()=>goPage(n))}
+ side();const i=$('ls');i.oninput=()=>{query=i.value;lib();$('ls').focus()}};
+const shut=new Set();let sideNo=0;
+async function side(){const box=$('left'),no=++sideNo,top=box.scrollTop;box.innerHTML='';
+ const btn=(to,t,go,on,depth=0)=>{const x=document.createElement('button');x.textContent=t;x.title=t;x.style.paddingLeft=12+depth*14+'px';if(on)x.className='on';x.onclick=()=>{go();if(innerWidth<=800)toggleLeft(true)};to.append(x)};
+ const group=(to,key,label,cls)=>{const d=document.createElement('details'),m=document.createElement('summary');d.open=!shut.has(key);d.className=cls||'';m.textContent=label;m.onclick=()=>d.open?shut.add(key):shut.delete(key);d.append(m);to.append(d);return d};
+ const toc_=document.createElement('div');box.append(toc_);
+ btn(box,'🏠 All papers',()=>{folder='*';show('home')},!reading()&&folder==='*');
+ const P=Object.entries(db.papers),F=db.folders||[];
+ [...F,''].forEach(f=>{const l=P.filter(([,p])=>(F.includes(p.folder)?p.folder:'')===f);if(!f&&!l.length)return;
+  const g=group(box,'f:'+f,(f?'📁 '+f:'🗂️ Not in a folder')+' ('+l.length+')');
+  l.forEach(([i,p])=>btn(g,'📄 '+p.title,async()=>{const buf=await store('readonly',x=>x.get(i));if(buf)await open(buf);else say('Open this PDF again from your device')},i===cur&&reading(),1));
+  if(!l.length){const e=document.createElement('small');e.textContent='Empty. Move a paper here from Home.';g.append(e)}});
+ btn(box,'＋ New folder',newFolder);
+ if(pcFiles.length||pcName){const g=group(box,'pc','💻 PC: '+pcName+' ('+pcFiles.length+')','pc'),subs={'':g};
+  pcFiles.forEach(f=>{const parts=f.path.split('/').slice(0,-1);if(!dir)parts.shift();let key='',to=g;for(const n of parts){key+=n+'/';to=subs[key]||=group(to,'pc:'+key,'🗄️ '+n,'sub')}
+   btn(to,'💾 '+f.name,async()=>{try{const x=await f.x.getFile();await open(await x.arrayBuffer(),x.name)}catch(e){say('Could not read this file. Reconnect the folder.')}},false,1)})}
+ btn(box,dir?'🔄 Refresh PC folder':'🔌 Connect PC folder',async()=>{if(dir){await scan();say(pcFiles.length+' PDFs found')}else connectPC()});
+ box.scrollTop=top;
+ if(!reading())return;const doc=pdf,o=await doc.getOutline().catch(()=>null);if(no!==sideNo)return;
+ const c=group(toc_,'toc','📑 Contents'),walk=(l,d)=>l.forEach(i=>{btn(c,i.title,async()=>{try{const t=typeof i.dest==='string'?await doc.getDestination(i.dest):i.dest;goPage(await doc.getPageIndex(t[0])+1)}catch(e){say('This link could not be opened')}},false,d);walk(i.items||[],d+1)});
+ if(o?.length)walk(o,0);else for(let n=1;n<=doc.numPages;n++)btn(c,'Page '+n,()=>goPage(n));box.scrollTop=top}
 function toggleLeft(close){const off=document.body.classList.toggle('noleft',close===true?true:undefined);if(innerWidth>800){ls.noleft=off?1:'';if(reading())setTimeout(fit,30)}}
 toc=()=>{if(!reading())return say('Open a PDF first');toggleLeft()};
 function flip(k){ls[k]=ls[k]?'':1;bars();if(k==='notop')setTimeout(fit,30)}
